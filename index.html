@@ -71,15 +71,15 @@
        CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
        ======================================================================= -->
   <script>
-    const CONFIG_VERSION = 7;
+    const CONFIG_VERSION = 8;
     const DEFAULT_CONFIG = {
       configVersion: CONFIG_VERSION,
       fbPixelId: "848369494792522", // Meta Pixel ID chính thức
       googleSheetUrl: "https://script.google.com/macros/s/AKfycbx2-WJVfgwAESgBIDOEJ-zUrR9m5iE93ta2Wu3CEpZKo7Hgf3tNElCbhPFkWi1HELc9/exec",
       telegramBotToken: "8947219302:AAFAFKlSny3vr99dtVGKUlE5iu60eplNliA",
       telegramChatId: "-5440398762",
-      hotlineDisplay: "09xx.xxx.xxx",
-      hotlineTel: "0900000000",
+      hotlineDisplay: "0977.159.662",
+      hotlineTel: "0977159662",
       zaloUrl: "#order-section",
       variants: [
         {
@@ -112,6 +112,7 @@
           googleSheetUrl: (sameVersion && saved.googleSheetUrl) ? saved.googleSheetUrl : (saved.googleSheetUrl || DEFAULT_CONFIG.googleSheetUrl),
           telegramBotToken: (sameVersion && saved.telegramBotToken) ? saved.telegramBotToken : (saved.telegramBotToken || DEFAULT_CONFIG.telegramBotToken),
           telegramChatId: (sameVersion && saved.telegramChatId) ? saved.telegramChatId : (saved.telegramChatId || DEFAULT_CONFIG.telegramChatId),
+          hotlineTel: (sameVersion && saved.hotlineTel) ? saved.hotlineTel : DEFAULT_CONFIG.hotlineTel,
           configVersion: CONFIG_VERSION,
           variants: (sameVersion && saved.variants && saved.variants.length) ? saved.variants : DEFAULT_CONFIG.variants
         };
@@ -878,7 +879,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <a id="sticky-call-btn" href="tel:0900000000" class="relative w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center active:scale-95 transition shrink-0" aria-label="Gọi tư vấn">
+      <a id="sticky-call-btn" href="tel:0977159662" class="relative w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center active:scale-95 transition shrink-0" aria-label="Gọi tư vấn">
         <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 border border-navy-900"></span>
