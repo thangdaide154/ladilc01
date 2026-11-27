@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Máy Kéo Giãn Cổ Lưng Rowanto GlideMotion LC01 | Chính Hãng ROWANTO®</title>
+  <meta name="description" content="Rowanto GlideMotion LC01 – Công nghệ đệm trượt SlideStretch kết hợp motor điện Smart Stretch, thiết kế NeckFocus, đệm WideComfort 34cm. Hỗ trợ kéo giãn cổ lưng chủ động tại nhà.">
+
+  <!-- Open Graph cho Facebook Ads / Chia sẻ -->
+  <meta property="og:title" content="Máy Kéo Giãn Cổ Lưng Rowanto GlideMotion LC01">
+  <meta property="og:description" content="Công nghệ đệm trượt dọc thân máy SlideStretch & Motor điện Smart Stretch – Nâng tầm trải nghiệm thư giãn tại nhà.">
+  <meta property="og:type" content="product">
+  <meta property="og:image" content="anh/Áp Phích Máy Kéo Giãn Rowanto LC01.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071330',
+              900: '#0B1D48',
+              800: '#132D6B',
+            },
+            rowanto: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            cream: '#FAF7F2',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes ctaPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px -4px rgba(234, 88, 12, 0.45); }
+      50% { transform: scale(1.018); box-shadow: 0 12px 28px -2px rgba(234, 88, 12, 0.65); }
+    }
+    .btn-cta-pulse { animation: ctaPulse 2s infinite ease-in-out; }
+
+    @keyframes slideUpToast {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: slideUpToast 0.35s ease-out forwards; }
+  </style>
+
+  <!-- =======================================================================
+       CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
+       ======================================================================= -->
+  <script>
+    const CONFIG_VERSION = 2;
+    const DEFAULT_CONFIG = {
+      configVersion: CONFIG_VERSION,
+      fbPixelId: "",           // Điền ID Meta Pixel, ví dụ: "123456789012345"
+      googleSheetUrl: "",      // Điền URL Web App Google Apps Script
+      telegramBotToken: "",    // Điền Bot Token từ @BotFather
+      telegramChatId: "",      // Điền Chat ID nhóm nhận đơn Telegram
+      hotlineDisplay: "09xx.xxx.xxx",
+      hotlineTel: "0900000000",
+      zaloUrl: "#order-section",
+      variants: [
+        {
+          id: "LC01_1_CHIEC",
+          name: "1 Chiếc Rowanto GlideMotion LC01 (Bản 2027)",
+          badge: "Phổ biến",
+          salePrice: 4650000,
+          origPrice: 6500000,
+          gift: "Tặng Bộ Quà 1.000.000đ (Đai lưng Fudo + Gối ngải cứu + Đai kéo giãn) + Freeship"
+        },
+        {
+          id: "LC01_2_CHIEC",
+          name: "Combo 2 Chiếc Rowanto GlideMotion LC01",
+          badge: "Tiết kiệm 650K",
+          salePrice: 8650000,
+          origPrice: 13000000,
+          gift: "Tặng 2 Bộ Quà 1.000.000đ/máy + Freeship hỏa tốc toàn quốc"
+        }
+      ]
+    };
+
+    function getShopConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('rowanto_lc01_config') || '{}');
+        const sameVersion = saved.configVersion === CONFIG_VERSION;
+        return {
+          ...DEFAULT_CONFIG,
+          ...saved,
+          configVersion: CONFIG_VERSION,
+          variants: (sameVersion && saved.variants && saved.variants.length) ? saved.variants : DEFAULT_CONFIG.variants
+        };
+      } catch (e) {
+        return DEFAULT_CONFIG;
+      }
+    }
+
+    const SHOP_CONFIG = getShopConfig();
+
+    // Khởi tạo Meta Pixel nếu đã cấu hình
+    (function initMetaPixel() {
+      const pixelId = (SHOP_CONFIG.fbPixelId || '').trim();
+      if (pixelId) {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        fbq('track', 'PageView');
+        fbq('track', 'ViewContent', {
+          content_name: 'Rowanto GlideMotion LC01',
+          content_category: 'Home Wellness Equipment',
+          currency: 'VND',
+          value: SHOP_CONFIG.variants[0].salePrice
+        });
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-slate-900 text-slate-800 antialiased selection:bg-rowanto-500 selection:text-white">
+
+  <!-- MOBILE-ONLY SHELL (Chuẩn 430px cho Traffic Mobile Facebook Ads) -->
+  <div class="max-w-[430px] mx-auto bg-cream min-h-screen shadow-[0_0_50px_rgba(0,0,0,0.45)] relative pb-24">
+
+    <!-- 1. TOP STICKY FLASH SALE HEADER -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-white/10">
+      <div class="px-3.5 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="bg-rowanto-500 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wide shrink-0">Bản 2027</span>
+          <span class="text-[11px] font-semibold text-slate-200 truncate">Freeship toàn quốc • Tặng quà 1.000K</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0 bg-white/10 px-2 py-1 rounded-md text-[11px] font-extrabold tabular-nums">
+          <span class="text-rowanto-400">⏳</span>
+          <span id="countdown-hours">02</span>:<span id="countdown-mins">45</span>:<span id="countdown-secs">18</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION & INTERACTIVE GALLERY (ĐẦY ĐỦ 9 ẢNH SẢN PHẨM) -->
+    <section class="bg-white pb-5 border-b border-slate-200/80">
+      <!-- Brand Identity Bar -->
+      <div class="px-4 pt-3 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="font-black text-navy-900 text-base tracking-tight">ROWANTO<sup class="text-[10px]">®</sup></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phiên bản nâng cấp 2027</span>
+        </div>
+        <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          Chính hãng
+        </span>
+      </div>
+
+      <!-- Main Swipe/Select Gallery (Full 9 images) -->
+      <div class="relative bg-cream">
+        <div id="hero-slider" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Áp Phích Máy Kéo Giãn Rowanto LC01.png" alt="Máy kéo giãn cổ lưng Rowanto GlideMotion LC01" class="w-full aspect-square object-cover" loading="eager">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Công nghệ SlideStretch Kéo Giãn Toàn Thân.png" alt="Công nghệ SlideStretch kéo giãn cổ và lưng" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Quảng cáo máy kéo giãn Rowanto LC01.png" alt="Motor điện Smart Stretch Rowanto LC01" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Đệm nâng đỡ rộng 34cm Rowanto.png" alt="Đệm nâng đỡ WideComfort rộng 34cm" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Công nghệ Stableleg cố định cổ chân.png" alt="Công nghệ StableLeg cố định cổ chân" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Bảng dốc ROWANTO® EasyRise trên sàn đá bóng loáng.png" alt="Tay vịn kép EasyRise hỗ trợ lên xuống" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Thiết Kế Tư Thế Chân Tự Nhiên.png" alt="Thiết kế tư thế chân nghiêng 25 độ RelaxAngle" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Thiết kế bánh xe – Di chuyển dễ dàng.png" alt="Thiết kế bánh xe di chuyển linh hoạt" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+          <div class="w-full shrink-0 snap-center relative cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="anh/Thông Số Sản Phẩm LC01 (1).png" alt="Thông số kỹ thuật máy kéo giãn Rowanto LC01" class="w-full aspect-square object-cover" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Prev / Next Arrows for easy mobile tapping -->
+        <button type="button" onclick="stepSlide(-1)" aria-label="Ảnh trước" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/60 backdrop-blur-sm text-white flex items-center justify-center shadow active:scale-90 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" onclick="stepSlide(1)" aria-label="Ảnh tiếp" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/60 backdrop-blur-sm text-white flex items-center justify-center shadow active:scale-90 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Gallery Indicator & Zoom Hint -->
+        <div class="absolute bottom-2.5 right-3 bg-navy-900/75 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full pointer-events-none">
+          <span id="gallery-index">1</span>/9 • Chạm để phóng to
+        </div>
+      </div>
+
+      <!-- Thumbnails Strip (9 ảnh) -->
+      <div id="gallery-thumbs" class="px-4 pt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+        <button type="button" onclick="goToSlide(0)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-rowanto-500 shrink-0 transition">
+          <img src="anh/Áp Phích Máy Kéo Giãn Rowanto LC01.png" alt="Tổng quan LC01" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(1)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Công nghệ SlideStretch Kéo Giãn Toàn Thân.png" alt="SlideStretch" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(2)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Quảng cáo máy kéo giãn Rowanto LC01.png" alt="Motor Smart Stretch" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(3)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Đệm nâng đỡ rộng 34cm Rowanto.png" alt="Đệm rộng 34cm" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(4)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Công nghệ Stableleg cố định cổ chân.png" alt="StableLeg" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(5)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Bảng dốc ROWANTO® EasyRise trên sàn đá bóng loáng.png" alt="Tay vịn EasyRise" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(6)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Thiết Kế Tư Thế Chân Tự Nhiên.png" alt="RelaxAngle 25°" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(7)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Thiết kế bánh xe – Di chuyển dễ dàng.png" alt="Bánh xe di chuyển" class="w-full h-full object-cover">
+        </button>
+        <button type="button" onclick="goToSlide(8)" class="gallery-thumb w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 shrink-0 transition opacity-75">
+          <img src="anh/Thông Số Sản Phẩm LC01 (1).png" alt="Thông số LC01" class="w-full h-full object-cover">
+        </button>
+      </div>
+
+      <!-- Price + Rating + Headline Block -->
+      <div class="px-4 pt-3.5 space-y-2.5">
+        <!-- Flash Sale Price Strip -->
+        <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-3.5 text-white shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-rowanto-300">Giá bán ưu đãi chính hãng</div>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="hero-sale-price" class="text-2xl font-black text-rowanto-400">4.650.000đ</span>
+                <span class="text-[11px] font-bold text-slate-200">/ chiếc</span>
+                <span id="hero-orig-price" class="text-xs text-slate-400 line-through">6.500.000đ</span>
+              </div>
+            </div>
+            <div class="bg-rowanto-500 text-white text-center px-2.5 py-1.5 rounded-xl shrink-0 shadow">
+              <div class="text-[10px] font-bold uppercase leading-none">Tiết kiệm</div>
+              <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-28%</div>
+            </div>
+          </div>
+          <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-200">
+            <span>🎁 Kèm Bộ Quà Trị Giá <strong class="text-amber-300">1.000.000đ</strong></span>
+            <span class="text-amber-300 font-bold">★ 4.9/5 (382+)</span>
+          </div>
+        </div>
+
+        <!-- Product Title & Lead -->
+        <h1 class="text-[20px] font-black text-navy-900 leading-snug tracking-tight pt-1">
+          Máy Kéo Giãn Cổ Lưng <span class="text-rowanto-600">Rowanto GlideMotion LC01</span>
+        </h1>
+        <p class="text-[13px] text-slate-600 leading-relaxed">
+          Cơ chế kéo giãn bằng <strong class="text-navy-900">đệm trượt dọc thân máy SlideStretch</strong> kết hợp <strong class="text-navy-900">motor điện Smart Stretch</strong> thế hệ mới — chủ động thư giãn vùng cổ và lưng ngay tại nhà, không cần thao tác kéo thủ công.
+        </p>
+
+        <!-- CHƯƠNG TRÌNH QUÀ TẶNG TRỊ GIÁ 1.000.000Đ (ĐẨY LÊN TRÊN 4 USP) -->
+        <div class="rounded-2xl overflow-hidden border-2 border-rowanto-500 shadow-[0_10px_28px_-6px_rgba(234,88,12,0.32)] bg-gradient-to-b from-orange-50 via-amber-50/70 to-white">
+          <!-- Gift Header Ribbon -->
+          <div class="bg-gradient-to-r from-red-600 via-rowanto-600 to-amber-500 px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[9px] font-black uppercase tracking-widest text-amber-200">⚡ Độc quyền đặt hàng hôm nay</div>
+              <div class="text-[13px] font-black leading-tight mt-0.5">
+                TẶNG NGAY BỘ QUÀ <span class="text-amber-200 underline decoration-amber-300/80">1.000.000Đ</span>
+              </div>
+            </div>
+            <div class="bg-white text-red-600 text-center px-2.5 py-1 rounded-xl shrink-0 shadow-sm">
+              <div class="text-[8px] font-extrabold uppercase leading-none">Giá quà</div>
+              <div class="text-xs font-black leading-tight">0Đ FREE</div>
+            </div>
+          </div>
+
+          <!-- 3 Gifts Visual Grid -->
+          <div class="p-2.5 grid grid-cols-3 gap-2">
+            <!-- Quà 1 -->
+            <div class="bg-white rounded-xl p-1.5 border border-orange-200 shadow-sm flex flex-col text-center relative">
+              <span class="absolute top-1 left-1 z-10 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-md shadow">TẶNG 0Đ</span>
+              <div class="w-full aspect-square rounded-lg bg-slate-50 border border-slate-100 overflow-hidden cursor-zoom-in p-1" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="anh/qua-tang-dai-co-dinh-lung-fudo.png" alt="Đai cố định lưng Fudo" class="w-full h-full object-contain">
+              </div>
+              <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Đai cố định lưng Fudo</h3>
+              <div class="mt-1 pt-1 border-t border-slate-100">
+                <div class="text-[9px] text-slate-400 line-through">450.000đ</div>
+                <div class="text-[10px] font-black text-emerald-600">Miễn phí</div>
+              </div>
+            </div>
+
+            <!-- Quà 2 -->
+            <div class="bg-white rounded-xl p-1.5 border border-orange-200 shadow-sm flex flex-col text-center relative">
+              <span class="absolute top-1 left-1 z-10 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-md shadow">TẶNG 0Đ</span>
+              <div class="w-full aspect-square rounded-lg bg-slate-50 border border-slate-100 overflow-hidden cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="anh/qua-tang-goi-ngu-ngai-cuu.jpg" alt="Gối ngủ ngải cứu" class="w-full h-full object-cover">
+              </div>
+              <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Gối ngủ ngải cứu</h3>
+              <div class="mt-1 pt-1 border-t border-slate-100">
+                <div class="text-[9px] text-slate-400 line-through">350.000đ</div>
+                <div class="text-[10px] font-black text-emerald-600">Miễn phí</div>
+              </div>
+            </div>
+
+            <!-- Quà 3 -->
+            <div class="bg-white rounded-xl p-1.5 border border-orange-200 shadow-sm flex flex-col text-center relative">
+              <span class="absolute top-1 left-1 z-10 bg-red-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-md shadow">TẶNG 0Đ</span>
+              <div class="w-full aspect-square rounded-lg bg-slate-50 border border-slate-100 overflow-hidden cursor-zoom-in p-1" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="anh/qua-tang-dai-keo-gian.jpg" alt="Đai kéo giãn" class="w-full h-full object-contain">
+              </div>
+              <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Đai kéo giãn chuyên dụng</h3>
+              <div class="mt-1 pt-1 border-t border-slate-100">
+                <div class="text-[9px] text-slate-400 line-through">200.000đ</div>
+                <div class="text-[10px] font-black text-emerald-600">Miễn phí</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift Footer Strip -->
+          <div class="bg-navy-900 text-white px-3 py-2 flex items-center justify-between text-[10px]">
+            <span class="font-semibold text-slate-200">🎁 Tặng trọn bộ 3 món (Chạm ảnh để xem lớn)</span>
+            <span class="font-black text-amber-300 shrink-0">Tổng: 1.000.000đ</span>
+          </div>
+        </div>
+
+        <!-- 4 USP CHÍNH -->
+        <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+          <div class="flex items-start gap-2 bg-cream border border-amber-200/80 rounded-xl p-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rowanto-100 text-rowanto-600 flex items-center justify-center font-black shrink-0">📦</span>
+            <div class="leading-tight">
+              <div class="font-extrabold text-navy-900">ĐẶT HÀNG - KIỂM TRA - THANH TOÁN</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Đồng kiểm tận tay trước khi trả</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 bg-cream border border-amber-200/80 rounded-xl p-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rowanto-100 text-rowanto-600 flex items-center justify-center font-black shrink-0">⚡</span>
+            <div class="leading-tight">
+              <div class="font-extrabold text-navy-900">Phiên bản nâng cấp 2027</div>
+              <div class="text-[10px] font-bold text-rowanto-600 mt-0.5">ĐỘC QUYỀN CÔNG NGHỆ</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 bg-cream border border-amber-200/80 rounded-xl p-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rowanto-100 text-rowanto-600 flex items-center justify-center font-black shrink-0">🚚</span>
+            <div class="leading-tight">
+              <div class="font-extrabold text-navy-900">Miễn phí giao hàng tận nhà</div>
+              <div class="text-[10px] font-bold text-emerald-700 mt-0.5">TRÊN TOÀN QUỐC</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 bg-cream border border-amber-200/80 rounded-xl p-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rowanto-100 text-rowanto-600 flex items-center justify-center font-black shrink-0">🛡️</span>
+            <div class="leading-tight">
+              <div class="font-extrabold text-navy-900">Bảo hành chính hãng</div>
+              <div class="text-[10px] font-bold text-navy-900 mt-0.5">24 THÁNG, BẢO TRÌ 5 NĂM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <a href="#order-section" onclick="trackInitiateCheckout('hero_cta')" class="btn-cta-pulse mt-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-rowanto-500 via-rowanto-600 to-orange-600 text-white font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg">
+          <span>ĐẶT HÀNG NGAY • NHẬN QUÀ 1.000.000Đ</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. NHỮNG VẤN ĐỀ BẠN ĐANG GẶP PHẢI VỀ SỨC KHỎE -->
+    <section class="px-4 py-6 bg-cream">
+      <div class="text-center mb-4">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-rowanto-600">Lắng Nghe Cơ Thể Mỗi Ngày</span>
+        <h2 class="text-lg font-black text-navy-900 mt-0.5">Những Vấn Đề Bạn Đang Gặp Phải Về Sức Khỏe</h2>
+        <p class="text-xs text-slate-600 mt-1">Đừng để cảm giác căng mỏi kéo dài làm giảm chất lượng cuộc sống và công việc</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-1.5">
+          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white flex items-center justify-center text-base">💻</div>
+          <h3 class="font-extrabold text-navy-900">Mỏi cổ – vai – gáy</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Ngồi làm việc nhiều giờ trước máy tính, cúi xem điện thoại khiến vùng cổ vai thường xuyên căng cứng.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-1.5">
+          <div class="w-8 h-8 rounded-xl bg-rowanto-500 text-white flex items-center justify-center text-base">🧍</div>
+          <h3 class="font-extrabold text-navy-900">Căng mỏi vùng lưng</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Ngồi hoặc đứng quá lâu, ít vận động khiến vùng lưng dưới dễ ê ẩm, thiếu sự thư giãn cuối ngày.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-1.5">
+          <div class="w-8 h-8 rounded-xl bg-rowanto-500 text-white flex items-center justify-center text-base">🏡</div>
+          <h3 class="font-extrabold text-navy-900">Khó tự kéo giãn</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Người trung niên hoặc thể lực yếu gặp khó khăn khi dùng thiết bị kéo tay thủ công, cần motor điện hỗ trợ.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-1.5">
+          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white flex items-center justify-center text-base">⏱️</div>
+          <h3 class="font-extrabold text-navy-900">Thiếu thời gian</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Bận rộn công việc &amp; gia đình nên khó duy trì lịch đi chăm sóc bên ngoài, cần giải pháp chủ động tại nhà.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CƠ CHẾ CỐT LÕI: SLIDESTRETCH + NECKFOCUS + SMART STRETCH -->
+    <section class="bg-white py-6 px-4 border-y border-slate-200/80 space-y-5">
+      <div class="text-center">
+        <span class="inline-block bg-navy-900 text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+          Điểm Khác Biệt Độc Quyền
+        </span>
+        <h2 class="text-xl font-black text-navy-900 mt-2 leading-snug">
+          Bộ 3 Công Nghệ Định Hình Bản Sắc LC01
+        </h2>
+        <p class="text-xs text-slate-600 mt-1">SlideStretch • Smart Stretch • NeckFocus</p>
+      </div>
+
+      <!-- Feature 1: SlideStretch & NeckFocus -->
+      <article class="rounded-2xl overflow-hidden border border-slate-200 bg-cream shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Công nghệ SlideStretch Kéo Giãn Toàn Thân.png" alt="Công nghệ SlideStretch và thiết kế NeckFocus" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="bg-rowanto-500 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">01 • SlideStretch & NeckFocus</span>
+          </div>
+          <h3 class="text-base font-black text-navy-900">Kéo Giãn Bằng Đệm Trượt Dọc Thân Máy – Ưu Tiên Vùng Cổ & Lưng</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Chuyển động kéo giãn chính được tạo ra từ phần đệm nâng đỡ dịch chuyển dọc thân máy, phối hợp đồng bộ với hệ thống nâng đỡ & cố định vùng đầu <strong>NeckFocus</strong> và cổ chân <strong>StableLeg</strong>.
+          </p>
+          <ul class="space-y-1.5 text-xs text-slate-700 pt-1">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span><span>Hỗ trợ kéo giãn đồng thời vùng cổ và vùng lưng</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span><span>Đầu – vai – thân giữ đúng trục tư thế theo hướng dẫn</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span><span>Không cần dùng sức tay tự kéo thủ công</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Feature 2: Smart Stretch -->
+      <article class="rounded-2xl overflow-hidden border border-slate-200 bg-cream shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Quảng cáo máy kéo giãn Rowanto LC01.png" alt="Motor điện Smart Stretch Rowanto LC01" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="bg-navy-900 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">02 • Smart Stretch</span>
+          </div>
+          <h3 class="text-base font-black text-navy-900">Motor Điện Tự Động – Êm Ái, Ổn Định Trong Từng Thao Tác</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Hệ thống truyền động bằng <strong>motor điện Smart Stretch</strong> điều khiển chuyển động đệm trượt trực tiếp qua bộ điều khiển cầm tay. Người dùng dễ dàng điều chỉnh nhịp độ nhẹ nhàng theo thể trạng.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] font-semibold text-navy-900">
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center gap-1.5">
+              <span class="text-rowanto-500">●</span> Điều khiển nút bấm tiện lợi
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center gap-1.5">
+              <span class="text-rowanto-500">●</span> Truyền động ổn định, bền bỉ
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. CHI TIẾT THIẾT KẾ CÔNG THÁI HỌC (5 CÔNG NGHỆ BỔ TRỢ) -->
+    <section class="py-6 px-4 bg-cream space-y-4">
+      <div class="text-center">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-rowanto-600">Hoàn Thiện Từng Chi Tiết</span>
+        <h2 class="text-lg font-black text-navy-900 mt-0.5">Thiết Kế Nâng Đỡ Đồng Bộ Toàn Thân</h2>
+      </div>
+
+      <!-- Card 3: WideComfort 34cm -->
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Đệm nâng đỡ rộng 34cm Rowanto.png" alt="Đệm nâng đỡ WideComfort rộng 34cm" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">WideComfort – Đệm Nâng Đỡ Rộng 34 cm</h3>
+            <span class="text-[10px] font-extrabold bg-rowanto-100 text-rowanto-700 px-2 py-0.5 rounded-full">Da PU êm ái</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Bề mặt đệm PU rộng tới <strong>34 cm</strong> giúp mở rộng diện tích tiếp xúc phần thân, tạo cảm giác nằm thoải mái và chắc chắn trong suốt quá trình kéo giãn.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4: StableLeg -->
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Công nghệ Stableleg cố định cổ chân.png" alt="Công nghệ StableLeg cố định cổ chân" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">StableLeg – Cố Định Cổ Chân Ổn Định</h3>
+            <span class="text-[10px] font-extrabold bg-navy-900/10 text-navy-900 px-2 py-0.5 rounded-full">Con lăn mềm</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Hệ thống con lăn đệm tiếp xúc mềm mại giúp cố định cổ chân vững vàng, duy trì tư thế chuẩn để phần đệm trượt SlideStretch thực hiện chuyển động kéo giãn chính.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 5: EasyRise -->
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Bảng dốc ROWANTO® EasyRise trên sàn đá bóng loáng.png" alt="Tay vịn kép EasyRise hỗ trợ lên xuống máy" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">EasyRise – Tay Vịn Kép Hỗ Trợ Lên Xuống</h3>
+            <span class="text-[10px] font-extrabold bg-rowanto-100 text-rowanto-700 px-2 py-0.5 rounded-full">An toàn</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Hai tay vịn bố trí cân đối hai bên thân máy tạo điểm tựa vững chắc khi ngồi xuống, chuyển sang tư thế nằm hoặc đứng dậy sau khi kết thúc liệu trình thư giãn.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 6: RelaxAngle 25° -->
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Thiết Kế Tư Thế Chân Tự Nhiên.png" alt="Thiết kế góc đặt chân RelaxAngle 25 độ" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">RelaxAngle 25° – Tư Thế Chân Tự Nhiên</h3>
+            <span class="text-[10px] font-extrabold bg-navy-900/10 text-navy-900 px-2 py-0.5 rounded-full">Góc nghiêng 25°</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Phần đặt chân thiết kế nghiêng khoảng <strong>25°</strong> kết hợp đồng bộ với đệm thân và StableLeg, giúp nâng đỡ chân tự nhiên và hỗ trợ ngồi lên – nằm xuống dễ dàng.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 7: Mobility Design -->
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
+        <div class="cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="anh/Thiết kế bánh xe – Di chuyển dễ dàng.png" alt="Thiết kế bánh xe di chuyển linh hoạt" class="w-full aspect-square object-cover" loading="lazy">
+        </div>
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">Mobility Design – Bánh Xe Di Chuyển</h3>
+            <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Gọn gàng</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Bánh xe tích hợp ngay tại chân khung máy giúp thay đổi vị trí đặt máy trong phòng khách, phòng ngủ hay cất gọn nhẹ nhàng mỗi ngày.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BẢNG TỔNG HỢP 7 HỆ THỐNG & THÔNG SỐ KỸ THUẬT -->
+    <section class="bg-white py-6 px-4 border-t border-slate-200/80 space-y-5">
+      <div class="text-center">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-rowanto-600">Chi Tiết Cấu Tạo</span>
+        <h2 class="text-lg font-black text-navy-900 mt-0.5">Thông Số Kỹ Thuật Rowanto LC01</h2>
+      </div>
+
+      <!-- Specs Infographic -->
+      <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="anh/Thông Số Sản Phẩm LC01 (1).png" alt="Bảng thông số sản phẩm Rowanto LC01" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+
+      <!-- 7-System Matrix -->
+      <div class="rounded-2xl border border-navy-900/15 overflow-hidden">
+        <div class="bg-navy-900 text-white px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider">
+          7 Hệ Thống Công Nghệ Tích Hợp
+        </div>
+        <div class="divide-y divide-slate-100 text-xs bg-white">
+          <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-navy-900 shrink-0">SlideStretch</span><span class="text-slate-600 text-right">Đệm trượt dọc thân máy</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3 bg-cream/60"><span class="font-bold text-navy-900 shrink-0">Smart Stretch</span><span class="text-slate-600 text-right">Motor điện điều khiển tự động</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-navy-900 shrink-0">NeckFocus</span><span class="text-slate-600 text-right">Ưu tiên kéo giãn vùng cổ</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3 bg-cream/60"><span class="font-bold text-navy-900 shrink-0">StableLeg</span><span class="text-slate-600 text-right">Con lăn cố định cổ chân</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-navy-900 shrink-0">WideComfort</span><span class="text-slate-600 text-right">Đệm nâng đỡ PU rộng 34 cm</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3 bg-cream/60"><span class="font-bold text-navy-900 shrink-0">EasyRise</span><span class="text-slate-600 text-right">Tay vịn kép hỗ trợ lên xuống</span></div>
+          <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-navy-900 shrink-0">RelaxAngle 25°</span><span class="text-slate-600 text-right">Đặt chân nghiêng tự nhiên 25°</span></div>
+        </div>
+      </div>
+
+      <!-- Detailed Specs Grid -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Kích thước máy</div>
+          <div class="font-extrabold text-navy-900 mt-0.5">119 × 39,5 × 22 cm</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Chiều dài kéo giãn</div>
+          <div class="font-extrabold text-navy-900 mt-0.5">140 – 190 cm</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Tải trọng tối đa</div>
+          <div class="font-extrabold text-rowanto-600 mt-0.5">150 kg</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Trọng lượng máy</div>
+          <div class="font-extrabold text-navy-900 mt-0.5">21 kg (Có bánh xe)</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Chất liệu khung & đệm</div>
+          <div class="font-extrabold text-navy-900 mt-0.5">Thép sơn tĩnh điện • PU</div>
+        </div>
+        <div class="bg-cream rounded-xl p-3 border border-slate-200/80">
+          <div class="text-[10px] text-slate-500 font-semibold">Thương hiệu / Màu sắc</div>
+          <div class="font-extrabold text-navy-900 mt-0.5">ROWANTO • Cam – Đen</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HƯỚNG DẪN SỬ DỤNG 7 BƯỚC (ACCORDION) & LƯU Ý AN TOÀN -->
+    <section class="py-6 px-4 bg-cream space-y-4 border-t border-slate-200/80">
+      <div class="text-center">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-rowanto-600">Dễ Dàng Làm Quen</span>
+        <h2 class="text-lg font-black text-navy-900 mt-0.5">Hướng Dẫn Sử Dụng 7 Bước Chuẩn</h2>
+      </div>
+
+      <div class="space-y-2" id="guide-accordion">
+        <details class="group bg-white rounded-xl border border-slate-200/90 p-3.5" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-navy-900">
+            <span><span class="text-rowanto-600 mr-1.5">Bước 1–2:</span> Chuẩn bị & Kiểm tra thiết bị</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+          </summary>
+          <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            Khởi động nhẹ nhàng cơ thể. Đặt máy trên mặt phẳng, kiểm tra khung, đệm, bộ phận cố định và nguồn điện. Điều chỉnh máy phù hợp chiều cao cơ thể.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-slate-200/90 p-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-navy-900">
+            <span><span class="text-rowanto-600 mr-1.5">Bước 3–4:</span> Ngồi lên máy & Điều chỉnh tư thế</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+          </summary>
+          <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            Dùng tay vịn EasyRise làm điểm tựa để ngồi lên đệm và đưa cổ chân vào StableLeg. Từ từ nằm xuống, căn chỉnh đầu – vai – cổ và lắp đai cố định vùng đầu nếu kéo giãn cổ.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-slate-200/90 p-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-navy-900">
+            <span><span class="text-rowanto-600 mr-1.5">Bước 5–6:</span> Khởi động motor & Thư giãn</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+          </summary>
+          <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            Dùng bộ điều khiển bắt đầu từ mức nhẹ, không tăng hành trình đột ngột. Hít thở đều và lắng nghe cơ thể. Dừng ngay nếu cảm thấy khó chịu bất thường.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-slate-200/90 p-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-navy-900">
+            <span><span class="text-rowanto-600 mr-1.5">Bước 7:</span> Kết thúc & Rời khỏi máy an toàn</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+          </summary>
+          <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            Đưa đệm về trạng thái ban đầu, tháo bộ phận cố định, nghỉ ngơi vài phút rồi từ từ ngồi dậy nhờ điểm tựa tay vịn EasyRise.
+          </p>
+        </details>
+      </div>
+
+      <!-- Safety Note Box -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-[11px] text-amber-950 space-y-1">
+        <div class="font-extrabold flex items-center gap-1.5">
+          <span>⚠️</span> Lưu Ý An Toàn Khi Sử Dụng
+        </div>
+        <p class="leading-relaxed text-amber-900/90">
+          Không sử dụng vượt quá tải trọng 150 kg hoặc tự ý thay đổi kết cấu máy. Người có bệnh lý cột sống, loãng xương, đang chấn thương, từng phẫu thuật hoặc có triệu chứng thần kinh cần tham khảo ý kiến bác sĩ / chuyên gia phục hồi chức năng trước khi dùng. Sản phẩm hỗ trợ tập luyện, kéo giãn tại nhà, không thay thế chẩn đoán hoặc điều trị y tế.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. ĐÁNH GIÁ TỪ KHÁCH HÀNG -->
+    <section class="bg-white py-6 px-4 border-t border-slate-200/80 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-rowanto-600">Trải Nghiệm Thực Tế</span>
+          <h2 class="text-lg font-black text-navy-900">Khách Hàng Đánh Giá</h2>
+        </div>
+        <div class="text-right">
+          <div class="text-sm font-black text-amber-500">★★★★★ 4.9</div>
+          <div class="text-[10px] text-slate-500 font-medium">382+ phản hồi hài lòng</div>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="bg-cream rounded-2xl p-3.5 border border-slate-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-navy-900">Anh Minh Hoàng <span class="text-[10px] font-semibold text-emerald-600 ml-1">✓ Đã mua hàng</span></div>
+            <span class="text-amber-500 text-[11px]">★★★★★</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            "Làm IT ngồi máy 9-10 tiếng mỗi ngày, tối về nằm lên LC01 bấm điều khiển motor trượt êm ru. Thích nhất là đệm rộng 34cm nằm rất thoải mái, không bị gò bó."
+          </p>
+          <div class="text-[10px] text-slate-400">Quận Cầu Giấy, Hà Nội • 1 Chiếc Rowanto LC01</div>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-3.5 border border-slate-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-navy-900">Chị Thu Hà <span class="text-[10px] font-semibold text-emerald-600 ml-1">✓ Đã mua hàng</span></div>
+            <span class="text-amber-500 text-[11px]">★★★★★</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            "Mua combo 2 chiếc cho bố mẹ hai bên. Có hai tay vịn EasyRise nên người lớn tuổi ngồi xuống đứng lên rất chắc tay, lại được tặng kèm cả bộ đai lưng và gối ngải cứu."
+          </p>
+          <div class="text-[10px] text-slate-400">TP. Thủ Đức, TP.HCM • Combo 2 Chiếc LC01</div>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-3.5 border border-slate-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-navy-900">Chú Đức Thành <span class="text-[10px] font-semibold text-emerald-600 ml-1">✓ Đã mua hàng</span></div>
+            <span class="text-amber-500 text-[11px]">★★★★★</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            "Khung thép sơn tĩnh điện dày dặn, nặng 21kg đầm máy nhưng có bánh xe đẩy gọn vào góc phòng rất tiện. Giao hàng cho kiểm tra kỹ mới thanh toán."
+          </p>
+          <div class="text-[10px] text-slate-400">Hải Châu, Đà Nẵng • 1 Chiếc Rowanto LC01</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FORM ĐẶT HÀNG CHUYỂN ĐỔI CAO -->
+    <section id="order-section" class="py-6 px-4 bg-gradient-to-b from-navy-900 to-navy-950 text-white">
+      <div class="bg-white text-slate-800 rounded-3xl p-5 shadow-2xl border-2 border-rowanto-500">
+        <div class="text-center mb-4">
+          <span class="inline-block bg-rowanto-100 text-rowanto-700 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+            Ưu đãi có hạn hôm nay
+          </span>
+          <h2 class="text-xl font-black text-navy-900 mt-1.5">ĐẶT HÀNG NHANH TẠI ĐÂY</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">Miễn phí giao hàng toàn quốc • Đặt hàng - Kiểm tra - Thanh toán</p>
+        </div>
+
+        <form id="purchase-form" onsubmit="handleOrderSubmit(event)" class="space-y-3.5">
+          <!-- 1. Chọn phân loại sản phẩm -->
+          <div>
+            <label class="block font-extrabold text-navy-900 text-xs mb-2">1. Chọn phiên bản đặt mua:</label>
+            <div id="variant-options" class="space-y-2">
+              <!-- Render tự động từ SHOP_CONFIG.variants -->
+            </div>
+          </div>
+
+          <!-- 2. Họ và tên -->
+          <div>
+            <label for="cust-name" class="block font-extrabold text-navy-900 text-xs mb-1">2. Họ và tên người nhận <span class="text-red-500">*</span></label>
+            <input type="text" id="cust-name" required onfocus="trackInitiateCheckout('form_focus')" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rowanto-500 focus:border-rowanto-500">
+          </div>
+
+          <!-- 3. Số điện thoại -->
+          <div>
+            <label for="cust-phone" class="block font-extrabold text-navy-900 text-xs mb-1">3. Số điện thoại liên hệ <span class="text-red-500">*</span></label>
+            <input type="tel" id="cust-phone" inputmode="tel" required pattern="(0[0-9]{9,10}|84[0-9]{9})" placeholder="Ví dụ: 0988123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rowanto-500 focus:border-rowanto-500">
+          </div>
+
+          <!-- 4. Địa chỉ nhận hàng -->
+          <div>
+            <label for="cust-address" class="block font-extrabold text-navy-900 text-xs mb-1">4. Địa chỉ nhận hàng <span class="text-red-500">*</span></label>
+            <input type="text" id="cust-address" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rowanto-500 focus:border-rowanto-500">
+          </div>
+
+          <!-- 5. Ghi chú -->
+          <div>
+            <label for="cust-note" class="block font-semibold text-slate-600 text-xs mb-1">Ghi chú thêm (không bắt buộc)</label>
+            <input type="text" id="cust-note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-rowanto-500">
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btn-submit-order" class="btn-cta-pulse w-full py-4 rounded-xl font-black text-white text-sm tracking-wide bg-gradient-to-r from-rowanto-500 via-rowanto-600 to-orange-600 hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>HOÀN TẤT ĐẶT HÀNG (FREESHIP)</span>
+          </button>
+
+          <p class="text-[10px] text-center text-slate-400">
+            🔒 Thông tin của bạn được bảo mật tuyệt đối & chỉ dùng để xác nhận giao hàng.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. FOOTER (Bấm 5 lần vào logo để mở Admin trên Mobile, hoặc F2 trên PC) -->
+    <footer class="bg-navy-950 text-slate-400 px-4 py-6 text-center text-[11px] space-y-2 border-t border-white/10">
+      <div id="admin-tap-trigger" class="inline-block cursor-pointer select-none">
+        <span class="font-black text-white text-sm tracking-tight">ROWANTO<sup class="text-[9px]">®</sup> GLIDEMOTION LC01</span>
+      </div>
+      <p>Đổi mới công nghệ kéo giãn – Nâng tầm trải nghiệm thư giãn tại gia đình.</p>
+      <div class="flex items-center justify-center gap-2 text-[10px] text-slate-500 pt-1 flex-wrap">
+        <span>✓ Bảo hành 24 tháng, bảo trì 5 năm</span>
+        <span>•</span>
+        <span>✓ Đặt hàng - Kiểm tra - Thanh toán</span>
+        <span>•</span>
+        <span>✓ Freeship toàn quốc</span>
+      </div>
+    </footer>
+
+  </div><!-- /MOBILE-ONLY SHELL -->
+
+  <!-- STICKY BOTTOM MOBILE CTA BAR -->
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-gradient-to-r from-navy-950 via-navy-900 to-[#132B63] border-t-2 border-rowanto-500 px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-10px_30px_rgba(7,19,48,0.4)]">
+    <div class="min-w-0 flex flex-col justify-center">
+      <div class="flex items-center gap-1 text-[10px] font-bold text-amber-300 leading-none whitespace-nowrap">
+        <span>🎁 Tặng quà 1.000K</span>
+        <span class="text-white/30">•</span>
+        <span class="text-emerald-300">Freeship</span>
+      </div>
+      <div class="flex items-baseline gap-1.5 mt-1">
+        <span id="sticky-price" class="text-[19px] font-black text-white leading-none tracking-tight whitespace-nowrap">4.650.000đ</span>
+        <span id="sticky-orig-price" class="hidden min-[400px]:inline text-[10px] text-slate-400 line-through leading-none whitespace-nowrap">6.500.000đ</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <a id="sticky-call-btn" href="tel:0900000000" class="relative w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center active:scale-95 transition shrink-0" aria-label="Gọi tư vấn">
+        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 border border-navy-900"></span>
+        </span>
+        <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+        </svg>
+      </a>
+
+      <a href="#order-section" onclick="trackInitiateCheckout('sticky_bar')" class="btn-cta-pulse h-11 px-4 rounded-xl bg-gradient-to-r from-rowanto-500 via-orange-500 to-red-500 text-white font-black text-[12px] tracking-wide flex items-center gap-1.5 shadow-lg shadow-orange-600/40 active:scale-95 transition whitespace-nowrap">
+        <span>ĐẶT HÀNG NGAY</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- FLOATING SOCIAL PROOF TOAST -->
+  <div id="live-order-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-30 pointer-events-none hidden">
+    <div class="bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl px-3 py-2 flex items-center gap-2.5 pointer-events-auto toast-enter">
+      <img src="anh/Áp Phích Máy Kéo Giãn Rowanto LC01.png" alt="Rowanto LC01" class="w-9 h-9 rounded-lg object-cover shrink-0 border border-slate-200">
+      <div class="min-w-0 flex-1 text-[11px] leading-snug">
+        <div id="toast-text" class="font-bold text-navy-900 truncate">Anh Tuấn (Hà Nội) vừa đặt LC01</div>
+        <div id="toast-time" class="text-[10px] text-emerald-600 font-semibold">Vừa xong • Đã xác nhận SĐT</div>
+      </div>
+      <button type="button" onclick="dismissToast()" class="text-slate-400 hover:text-slate-600 text-xs px-1.5 py-1" aria-label="Đóng thông báo">✕</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM ẢNH TRÊN MOBILE -->
+  <div id="image-lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-3" onclick="closeLightbox()">
+    <button type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 text-white font-bold text-lg flex items-center justify-center" aria-label="Đóng ảnh">✕</button>
+    <img id="lightbox-img" src="" alt="Phóng to sản phẩm" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl">
+  </div>
+
+  <!-- MODAL ĐẶT HÀNG THÀNH CÔNG -->
+  <div id="success-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[360px] w-full p-6 text-center shadow-2xl space-y-3">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-black">✓</div>
+      <h3 class="text-xl font-black text-navy-900">ĐẶT HÀNG THÀNH CÔNG!</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Cảm ơn <strong id="modal-cust-name" class="text-navy-900"></strong> đã tin chọn <strong>Rowanto GlideMotion LC01</strong>! Chuyên viên sẽ gọi tới số <strong id="modal-cust-phone" class="text-rowanto-600"></strong> trong ít phút để xác nhận đơn &amp; gửi hàng miễn phí.
+      </p>
+      <div id="modal-order-summary" class="bg-cream rounded-xl p-3 text-[11px] text-left text-slate-700 border border-slate-200 space-y-1"></div>
+      <button type="button" onclick="closeSuccessModal()" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-xs transition">Đóng Lại</button>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN BÍ MẬT (Phím F2 hoặc chạm 5 lần vào logo footer) -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-[410px] w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <div>
+          <h3 class="font-black text-navy-900 text-sm">⚙️ Quản Trị Shop &amp; Cấu Hình Ads</h3>
+          <p class="text-[10px] text-slate-500">Lưu cục bộ trình duyệt (hoặc sửa trực tiếp DEFAULT_CONFIG trong HTML)</p>
+        </div>
+        <button type="button" onclick="toggleAdminModal(false)" class="w-8 h-8 rounded-lg bg-slate-100 font-bold text-slate-600">✕</button>
+      </div>
+
+      <!-- Config Fields -->
+      <div class="space-y-2.5">
+        <div>
+          <label class="block font-bold text-navy-900 mb-1">Meta Pixel ID</label>
+          <input id="cfg-pixel" type="text" placeholder="Ví dụ: 123456789012345" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-bold text-navy-900 mb-1">Google Apps Script Web App URL</label>
+          <input id="cfg-sheet" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-navy-900 mb-1">Telegram Bot Token</label>
+            <input id="cfg-tg-token" type="text" placeholder="894721...:AAF..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-bold text-navy-900 mb-1">Telegram Chat ID</label>
+            <input id="cfg-tg-chat" type="text" placeholder="-100..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-navy-900 mb-1">Giá 1 Chiếc (VNĐ)</label>
+            <input id="cfg-price-1" type="number" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-bold text-navy-900 mb-1">Giá 2 Chiếc (VNĐ)</label>
+            <input id="cfg-price-2" type="number" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-navy-900 mb-1">Số Hotline (nút gọi Sticky Bar)</label>
+          <input id="cfg-hotline" type="tel" placeholder="0988123456" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <button type="button" onclick="saveAdminConfig()" class="w-full py-2.5 bg-navy-900 text-white font-bold rounded-xl">Lưu Cấu Hình &amp; Áp Dụng</button>
+      </div>
+
+      <!-- Order History -->
+      <div class="border-t border-slate-200 pt-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-navy-900">Đơn Hàng Đã Lưu (<span id="admin-order-count">0</span>)</span>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="exportOrdersCSV()" class="px-2.5 py-1.5 bg-emerald-600 text-white font-bold rounded-lg text-[11px]">⬇ Xuất Excel (.CSV)</button>
+            <button type="button" onclick="clearLocalOrders()" class="px-2.5 py-1.5 bg-red-100 text-red-700 font-bold rounded-lg text-[11px]">Xóa</button>
+          </div>
+        </div>
+        <div id="admin-order-list" class="max-h-48 overflow-y-auto space-y-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200 text-[11px]">
+          Chưa có đơn hàng nào.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC & ĐẶT HÀNG -->
+  <script>
+    const formatVND = (num) => Number(num).toLocaleString('vi-VN') + 'đ';
+
+    // 1. Render các gói phân loại sản phẩm & đồng bộ giá
+    function renderVariants() {
+      const container = document.getElementById('variant-options');
+      const cfg = getShopConfig();
+      const first = cfg.variants[0];
+
+      // Cập nhật Hero & Sticky Price
+      document.getElementById('hero-sale-price').textContent = formatVND(first.salePrice);
+      document.getElementById('hero-orig-price').textContent = formatVND(first.origPrice);
+      const pct = Math.round((1 - first.salePrice / first.origPrice) * 100);
+      document.getElementById('hero-discount-badge').textContent = `-${pct > 0 ? pct : 28}%`;
+      document.getElementById('sticky-price').textContent = formatVND(first.salePrice);
+      if (document.getElementById('sticky-orig-price')) {
+        document.getElementById('sticky-orig-price').textContent = formatVND(first.origPrice);
+      }
+
+      const callBtn = document.getElementById('sticky-call-btn');
+      if (cfg.hotlineTel) callBtn.href = `tel:${cfg.hotlineTel}`;
+
+      container.innerHTML = cfg.variants.map((v, idx) => `
+        <label class="block border-2 ${idx === 0 ? 'border-rowanto-500 bg-rowanto-50/50' : 'border-slate-200'} rounded-2xl p-3 cursor-pointer transition hover:border-rowanto-400">
+          <div class="flex items-start gap-2.5">
+            <input type="radio" name="product_variant" value="${v.id}" data-price="${v.salePrice}" data-orig-price="${v.origPrice}" data-label="${v.name} - ${formatVND(v.salePrice)}" ${idx === 0 ? 'checked' : ''} onchange="onVariantChange(this)" class="mt-1 accent-rowanto-600">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-extrabold text-navy-900 text-xs">${v.name}</span>
+                <span class="bg-rowanto-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">${v.badge}</span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-sm font-black text-rowanto-600">${formatVND(v.salePrice)}</span>
+                <span class="text-[11px] text-slate-400 line-through">${formatVND(v.origPrice)}</span>
+              </div>
+              <div class="text-[10px] text-emerald-700 font-semibold mt-0.5">🎁 ${v.gift}</div>
+            </div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function onVariantChange(radio) {
+      document.querySelectorAll('#variant-options label').forEach(lbl => {
+        lbl.classList.remove('border-rowanto-500', 'bg-rowanto-50/50');
+        lbl.classList.add('border-slate-200');
+      });
+      radio.closest('label').classList.add('border-rowanto-500', 'bg-rowanto-50/50');
+      const price = Number(radio.dataset.price || 0);
+      const origPrice = Number(radio.dataset.origPrice || 0);
+      if (price) document.getElementById('sticky-price').textContent = formatVND(price);
+      if (origPrice && document.getElementById('sticky-orig-price')) {
+        document.getElementById('sticky-orig-price').textContent = formatVND(origPrice);
+      }
+    }
+
+    // 2. Gallery Slider Controls (Đầy đủ 9 ảnh)
+    const slider = document.getElementById('hero-slider');
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+    const galleryCounter = document.getElementById('gallery-index');
+    let currentSlideIdx = 0;
+
+    function goToSlide(index) {
+      if (!slider) return;
+      const maxIdx = thumbs.length - 1;
+      const clamped = (index + thumbs.length) % thumbs.length;
+      currentSlideIdx = clamped;
+      slider.scrollTo({ left: slider.clientWidth * clamped, behavior: 'smooth' });
+    }
+
+    function stepSlide(delta) {
+      goToSlide(currentSlideIdx + delta);
+    }
+
+    if (slider) {
+      slider.addEventListener('scroll', () => {
+        if (!slider.clientWidth) return;
+        const idx = Math.round(slider.scrollLeft / slider.clientWidth);
+        currentSlideIdx = idx;
+        galleryCounter.textContent = idx + 1;
+        thumbs.forEach((btn, i) => {
+          btn.classList.toggle('border-rowanto-500', i === idx);
+          btn.classList.toggle('border-slate-200', i !== idx);
+          btn.classList.toggle('opacity-75', i !== idx);
+          if (i === idx) {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      });
+    }
+
+    // 3. Lightbox Zoom Ảnh
+    function openLightbox(src) {
+      const lb = document.getElementById('image-lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('image-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 4. Đồng hồ đếm ngược Flash Sale
+    (function startCountdown() {
+      let totalSecs = 2 * 3600 + 45 * 60 + 18;
+      setInterval(() => {
+        totalSecs = totalSecs > 0 ? totalSecs - 1 : 2 * 3600 + 45 * 60;
+        const h = String(Math.floor(totalSecs / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSecs % 60).padStart(2, '0');
+        document.getElementById('countdown-hours').textContent = h;
+        document.getElementById('countdown-mins').textContent = m;
+        document.getElementById('countdown-secs').textContent = s;
+      }, 1000);
+    })();
+
+    // 5. Nhận diện IP thật của khách
+    let clientIP = 'Đang lấy IP...';
+    (function fetchClientIP() {
+      fetch('https://api.ipify.org?format=json')
+        .then(r => r.json()).then(d => { if (d && d.ip) clientIP = d.ip; })
+        .catch(() => {
+          fetch('https://ipapi.co/json/').then(r => r.json()).then(d => { if (d && d.ip) clientIP = d.ip; })
+            .catch(() => { clientIP = 'Không xác định'; });
+        });
+    })();
+
+    // 6. Track InitiateCheckout 1 lần khi chạm form / CTA
+    let checkoutTracked = false;
+    function trackInitiateCheckout(source) {
+      if (checkoutTracked) return;
+      checkoutTracked = true;
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'InitiateCheckout', {
+            content_name: 'Rowanto GlideMotion LC01',
+            currency: 'VND',
+            source: source
+          });
+        }
+      } catch (err) {}
+    }
+
+    // 7. Escape HTML cho Telegram
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // 8. Xử lý Submit Đặt Hàng (Telegram 0.1s + Google Sheet + Pixel + LocalStorage)
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const cfg = getShopConfig();
+      const submitBtn = document.getElementById('btn-submit-order');
+      const originalHtml = submitBtn.innerHTML;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const note = document.getElementById('cust-note').value.trim();
+      const selected = document.querySelector('input[name="product_variant"]:checked');
+      const productLabel = selected ? selected.dataset.label : 'Rowanto GlideMotion LC01';
+      const productPrice = selected ? Number(selected.dataset.price || 0) : 0;
+      const orderTime = new Date().toLocaleString('vi-VN', { hour12: false });
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Đang ghi nhận đơn hàng...</span>';
+
+      const orderRecord = {
+        time: orderTime,
+        name,
+        phone,
+        address,
+        product: productLabel,
+        note,
+        ip: clientIP
+      };
+
+      // A. Lưu dự phòng vào LocalStorage
+      try {
+        const orders = JSON.parse(localStorage.getItem('rowanto_lc01_orders') || '[]');
+        orders.unshift(orderRecord);
+        localStorage.setItem('rowanto_lc01_orders', JSON.stringify(orders.slice(0, 200)));
+      } catch (err) {}
+
+      // B. Bắn Telegram tức thì
+      try {
+        const tgToken = (cfg.telegramBotToken || '').trim();
+        const tgChatId = (cfg.telegramChatId || '').trim();
+        if (tgToken && tgChatId) {
+          const tgText =
+            `🔔 <b>BÁO ĐƠN ROWANTO LC01 MỚI!</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `👤 <b>Khách hàng:</b> ${escapeHtml(name)}\n` +
+            `📞 <b>Số điện thoại:</b> ${escapeHtml(phone)}\n` +
+            `📦 <b>Sản phẩm:</b> ${escapeHtml(productLabel)}\n` +
+            `🏠 <b>Địa chỉ:</b> ${escapeHtml(address)}\n` +
+            `📝 <b>Ghi chú:</b> ${escapeHtml(note || 'Không có')}\n` +
+            `🌐 <b>Địa chỉ IP:</b> ${escapeHtml(clientIP)}\n` +
+            `⏰ <b>Thời gian:</b> ${escapeHtml(orderTime)}\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `⚡ <i>Hãy gọi xác nhận &amp; chốt đơn ngay!</i>`;
+
+          fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: tgChatId, text: tgText, parse_mode: 'HTML' })
+          }).catch(err => console.warn('Lỗi Telegram:', err));
+        }
+      } catch (err) {}
+
+      // C. Đổ đơn về Google Sheet (7 cột chuẩn)
+      if (cfg.googleSheetUrl && cfg.googleSheetUrl.startsWith('http')) {
+        const params = new URLSearchParams();
+        params.append('time', orderTime);
+        params.append('name', name);
+        params.append('phone', phone);
+        params.append('address', address);
+        params.append('product', productLabel);
+        params.append('note', note);
+        params.append('ip', clientIP);
+
+        fetch(cfg.googleSheetUrl, { method: 'POST', body: params, mode: 'no-cors' })
+          .catch(err => console.warn('Lỗi Google Sheet:', err));
+      }
+
+      // D. Bắn sự kiện Facebook Pixel
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', { content_name: productLabel, currency: 'VND', value: productPrice });
+          fbq('track', 'CompleteRegistration', { content_name: productLabel, currency: 'VND', value: productPrice, status: true });
+        }
+      } catch (err) {}
+
+      // E. Hiển thị Modal thành công
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+        document.getElementById('modal-cust-name').textContent = name;
+        document.getElementById('modal-cust-phone').textContent = phone;
+        document.getElementById('modal-order-summary').innerHTML = `
+          <div><strong>Sản phẩm:</strong> ${escapeHtml(productLabel)}</div>
+          <div><strong>Địa chỉ:</strong> ${escapeHtml(address)}</div>
+        `;
+        const modal = document.getElementById('success-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('purchase-form').reset();
+        renderVariants();
+      }, 400);
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 9. Floating Social Proof Toast (Tự xoay vòng nhẹ nhàng, có thể tắt)
+    let toastDismissed = false;
+    const fakeToasts = [
+      { text: "Anh Tuấn (Hà Nội) vừa đặt LC01", time: "2 phút trước • Đã xác nhận" },
+      { text: "Chị Lan Anh (TP.HCM) vừa đặt Combo LC01", time: "5 phút trước • Đã xác nhận" },
+      { text: "Chú Hùng (Đà Nẵng) vừa đặt LC01", time: "9 phút trước • Đã xác nhận" },
+      { text: "Anh Duy (Bình Dương) vừa đặt LC01", time: "12 phút trước • Đã xác nhận" }
+    ];
+    let toastIdx = 0;
+
+    function dismissToast() {
+      toastDismissed = true;
+      document.getElementById('live-order-toast').classList.add('hidden');
+    }
+
+    setTimeout(() => {
+      if (toastDismissed) return;
+      const box = document.getElementById('live-order-toast');
+      const showNext = () => {
+        if (toastDismissed) return;
+        const item = fakeToasts[toastIdx % fakeToasts.length];
+        document.getElementById('toast-text').textContent = item.text;
+        document.getElementById('toast-time').textContent = item.time;
+        box.classList.remove('hidden');
+        toastIdx++;
+        setTimeout(() => {
+          box.classList.add('hidden');
+        }, 4200);
+      };
+      showNext();
+      setInterval(showNext, 11000);
+    }, 3500);
+
+    // 10. Admin Modal Bí Mật (F2 trên PC hoặc chạm 5 lần vào logo footer trên Mobile)
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('admin-tap-trigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        toggleAdminModal(true);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'F2') {
+        e.preventDefault();
+        toggleAdminModal(true);
+      }
+    });
+
+    function toggleAdminModal(show) {
+      const modal = document.getElementById('admin-modal');
+      if (show) {
+        const cfg = getShopConfig();
+        document.getElementById('cfg-pixel').value = cfg.fbPixelId || '';
+        document.getElementById('cfg-sheet').value = cfg.googleSheetUrl || '';
+        document.getElementById('cfg-tg-token').value = cfg.telegramBotToken || '';
+        document.getElementById('cfg-tg-chat').value = cfg.telegramChatId || '';
+        document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 4650000;
+        document.getElementById('cfg-price-2').value = cfg.variants[1]?.salePrice || 8650000;
+        document.getElementById('cfg-hotline').value = cfg.hotlineTel || '';
+        renderAdminOrders();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveAdminConfig() {
+      const cfg = getShopConfig();
+      cfg.fbPixelId = document.getElementById('cfg-pixel').value.trim();
+      cfg.googleSheetUrl = document.getElementById('cfg-sheet').value.trim();
+      cfg.telegramBotToken = document.getElementById('cfg-tg-token').value.trim();
+      cfg.telegramChatId = document.getElementById('cfg-tg-chat').value.trim();
+      cfg.hotlineTel = document.getElementById('cfg-hotline').value.trim();
+      const p1 = Number(document.getElementById('cfg-price-1').value);
+      const p2 = Number(document.getElementById('cfg-price-2').value);
+      if (p1 > 0 && cfg.variants[0]) cfg.variants[0].salePrice = p1;
+      if (p2 > 0 && cfg.variants[1]) cfg.variants[1].salePrice = p2;
+
+      localStorage.setItem('rowanto_lc01_config', JSON.stringify(cfg));
+      renderVariants();
+      alert('Đã lưu cấu hình! Nếu vừa đổi Meta Pixel ID, hãy tải lại trang để kích hoạt Pixel.');
+      toggleAdminModal(false);
+    }
+
+    function renderAdminOrders() {
+      const orders = JSON.parse(localStorage.getItem('rowanto_lc01_orders') || '[]');
+      document.getElementById('admin-order-count').textContent = orders.length;
+      const list = document.getElementById('admin-order-list');
+      if (!orders.length) {
+        list.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có đơn hàng nào lưu trên trình duyệt này.</div>';
+        return;
+      }
+      list.innerHTML = orders.map(o => `
+        <div class="bg-white p-2 rounded-lg border border-slate-200">
+          <div class="font-bold text-navy-900">${escapeHtml(o.name)} — <span class="text-rowanto-600">${escapeHtml(o.phone)}</span></div>
+          <div class="text-slate-600">${escapeHtml(o.product)}</div>
+          <div class="text-slate-500">${escapeHtml(o.address)}</div>
+          <div class="text-[10px] text-slate-400">${escapeHtml(o.time)} • IP: ${escapeHtml(o.ip)}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearLocalOrders() {
+      if (confirm('Xóa toàn bộ lịch sử đơn lưu tạm trên trình duyệt này?')) {
+        localStorage.removeItem('rowanto_lc01_orders');
+        renderAdminOrders();
+      }
+    }
+
+    function exportOrdersCSV() {
+      const orders = JSON.parse(localStorage.getItem('rowanto_lc01_orders') || '[]');
+      if (!orders.length) return alert('Chưa có đơn hàng để xuất!');
+      const header = ["Thời Gian Đặt", "Họ Và Tên", "Số Điện Thoại", "Địa Chỉ Nhận Hàng", "Sản Phẩm & Giá", "Ghi Chú", "Địa Chỉ IP"];
+      const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = orders.map(o => [o.time, o.name, "'" + o.phone, o.address, o.product, o.note, o.ip].map(esc).join(','));
+      const csvContent = "\uFEFF" + [header.map(esc).join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `don-hang-rowanto-lc01-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Khởi tạo trang
+    renderVariants();
+  </script>
+</body>
+</html>
