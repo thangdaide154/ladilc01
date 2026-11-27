@@ -71,13 +71,13 @@
        CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
        ======================================================================= -->
   <script>
-    const CONFIG_VERSION = 2;
+    const CONFIG_VERSION = 5;
     const DEFAULT_CONFIG = {
       configVersion: CONFIG_VERSION,
-      fbPixelId: "",           // Điền ID Meta Pixel, ví dụ: "123456789012345"
-      googleSheetUrl: "",      // Điền URL Web App Google Apps Script
-      telegramBotToken: "",    // Điền Bot Token từ @BotFather
-      telegramChatId: "",      // Điền Chat ID nhóm nhận đơn Telegram
+      fbPixelId: "848369494792522", // Meta Pixel ID chính thức
+      googleSheetUrl: "https://script.google.com/macros/s/AKfycbyiqXXq7RCvPZeAG7uybByiSraRgz31geG31dkH_UVeno1pdl5lgVjCAPppulfWh6WdMg/exec",
+      telegramBotToken: "8947219302:AAFAFKlSny3vr99dtVGKUlE5iu60eplNliA",
+      telegramChatId: "-5440398762",
       hotlineDisplay: "09xx.xxx.xxx",
       hotlineTel: "0900000000",
       zaloUrl: "#order-section",
@@ -108,6 +108,10 @@
         return {
           ...DEFAULT_CONFIG,
           ...saved,
+          fbPixelId: (sameVersion && saved.fbPixelId) ? saved.fbPixelId : (saved.fbPixelId || DEFAULT_CONFIG.fbPixelId),
+          googleSheetUrl: (sameVersion && saved.googleSheetUrl) ? saved.googleSheetUrl : (saved.googleSheetUrl || DEFAULT_CONFIG.googleSheetUrl),
+          telegramBotToken: (sameVersion && saved.telegramBotToken) ? saved.telegramBotToken : (saved.telegramBotToken || DEFAULT_CONFIG.telegramBotToken),
+          telegramChatId: (sameVersion && saved.telegramChatId) ? saved.telegramChatId : (saved.telegramChatId || DEFAULT_CONFIG.telegramChatId),
           configVersion: CONFIG_VERSION,
           variants: (sameVersion && saved.variants && saved.variants.length) ? saved.variants : DEFAULT_CONFIG.variants
         };
@@ -144,12 +148,13 @@
 </head>
 
 <body class="bg-slate-900 text-slate-800 antialiased selection:bg-rowanto-500 selection:text-white">
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=848369494792522&ev=PageView&noscript=1" alt=""></noscript>
 
   <!-- MOBILE-ONLY SHELL (Chuẩn 430px cho Traffic Mobile Facebook Ads) -->
   <div class="max-w-[430px] mx-auto bg-cream min-h-screen shadow-[0_0_50px_rgba(0,0,0,0.45)] relative pb-24">
 
     <!-- 1. TOP STICKY FLASH SALE HEADER -->
-    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-white/10">
+    <header id="top-sticky-header" class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-white/10">
       <div class="px-3.5 py-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="bg-rowanto-500 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wide shrink-0">Bản 2027</span>
@@ -161,6 +166,27 @@
         </div>
       </div>
     </header>
+
+    <!-- THANH GHIM SỐ LƯỢNG MÁY CÒN LẠI (TỰ ĐỘNG GHIM LÊN ĐẦU KHI LƯỚT QUA) -->
+    <div id="stock-pinned-bar" class="fixed left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-gradient-to-r from-[#7F1D1D] via-[#B91C1C] to-[#C2410C] text-white border-b border-amber-300/40 shadow-lg transition-all duration-300 opacity-0 -translate-y-3 pointer-events-none">
+      <div class="px-3.5 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0 text-[11px]">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-300"></span>
+          </span>
+          <span class="font-semibold truncate">Máy ưu đãi chỉ còn:</span>
+          <span id="stock-count-pinned" class="inline-flex items-center justify-center bg-amber-400 text-navy-950 font-black px-1.5 py-0.5 rounded text-[11px] leading-none tabular-nums transition-transform duration-300">8</span>
+          <span class="text-[10px] text-amber-100 font-bold shrink-0">/ 8 máy</span>
+        </div>
+        <a href="#order-section" onclick="trackInitiateCheckout('pinned_stock_bar')" class="bg-white text-red-700 font-black text-[10px] px-2.5 py-1 rounded-lg shadow-sm whitespace-nowrap shrink-0 active:scale-95 transition">
+          Giữ suất →
+        </a>
+      </div>
+      <div class="h-[3px] w-full bg-black/25">
+        <div id="stock-bar-pinned" class="h-full bg-gradient-to-r from-amber-300 to-yellow-200 transition-all duration-700" style="width: 100%"></div>
+      </div>
+    </div>
 
     <!-- 2. HERO SECTION & INTERACTIVE GALLERY (ĐẦY ĐỦ 9 ẢNH SẢN PHẨM) -->
     <section class="bg-white pb-5 border-b border-slate-200/80">
@@ -380,6 +406,35 @@
               <div class="font-extrabold text-navy-900">Bảo hành chính hãng</div>
               <div class="text-[10px] font-bold text-navy-900 mt-0.5">24 THÁNG, BẢO TRÌ 5 NĂM</div>
             </div>
+          </div>
+        </div>
+
+        <!-- KHỐI SỐ LƯỢNG MÁY CÒN LẠI ĐƯỢC NHẬN ƯU ĐÃI (8 -> 1, MỖI 8S GIẢM 1) -->
+        <div id="stock-inline-box" class="bg-gradient-to-br from-red-50 via-orange-50 to-amber-50 border-2 border-red-400/80 rounded-2xl p-3 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="relative flex h-2.5 w-2.5 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+              </span>
+              <span class="text-[11px] font-black text-red-700 uppercase tracking-tight leading-tight">
+                Số máy nhận ưu đãi còn lại
+              </span>
+            </div>
+            <div id="stock-badge-inline" class="inline-flex items-center gap-1 bg-red-600 text-white text-[11px] font-black px-2.5 py-1 rounded-xl shadow-sm shrink-0 tabular-nums transition-transform duration-300">
+              <span>Còn</span>
+              <span id="stock-count-inline" class="text-amber-300 text-sm leading-none">8</span>
+              <span class="text-red-100">/8 máy</span>
+            </div>
+          </div>
+
+          <div class="h-2.5 w-full bg-red-200/75 rounded-full overflow-hidden p-[1px]">
+            <div id="stock-bar-inline" class="h-full bg-gradient-to-r from-red-600 via-rowanto-500 to-amber-500 rounded-full transition-all duration-700" style="width: 100%"></div>
+          </div>
+
+          <div id="stock-status-text" class="text-[11px] font-semibold text-red-800 flex items-center gap-1">
+            <span>⚡</span>
+            <span>Đang có nhiều khách đặt hàng — Suất quà 1.000.000đ giảm dần!</span>
           </div>
         </div>
 
@@ -1056,6 +1111,74 @@
       }, 1000);
     })();
 
+    // 4B. Số lượng máy ưu đãi còn lại (8 -> 1, mỗi 8s giảm 1) + tự ghim lên đầu khi lướt qua
+    (function initScarcityStock() {
+      let stock = 8;
+      const maxStock = 8;
+      const inlineCountEl = document.getElementById('stock-count-inline');
+      const pinnedCountEl = document.getElementById('stock-count-pinned');
+      const inlineBarEl = document.getElementById('stock-bar-inline');
+      const pinnedBarEl = document.getElementById('stock-bar-pinned');
+      const inlineBadgeEl = document.getElementById('stock-badge-inline');
+      const statusTextEl = document.getElementById('stock-status-text');
+      const inlineBox = document.getElementById('stock-inline-box');
+      const pinnedBar = document.getElementById('stock-pinned-bar');
+      const headerEl = document.getElementById('top-sticky-header');
+
+      function renderStock(animatePop) {
+        const pct = Math.max(12, Math.round((stock / maxStock) * 100)) + '%';
+        if (inlineCountEl) inlineCountEl.textContent = stock;
+        if (pinnedCountEl) pinnedCountEl.textContent = stock;
+        if (inlineBarEl) inlineBarEl.style.width = pct;
+        if (pinnedBarEl) pinnedBarEl.style.width = pct;
+
+        if (statusTextEl) {
+          if (stock === 1) {
+            const p = formatVND(getShopConfig().variants[0]?.salePrice || 4650000);
+            statusTextEl.innerHTML = `<span>🔥</span><span><strong>SUẤT CUỐI CÙNG!</strong> Chỉ còn 1 máy giữ giá ${p} + quà 1.000K!</span>`;
+          } else if (stock <= 3) {
+            statusTextEl.innerHTML = `<span>🚨</span><span>Sắp hết suất! Chỉ còn <strong>${stock} máy</strong> cuối nhận trọn bộ quà 1.000.000đ.</span>`;
+          } else {
+            statusTextEl.innerHTML = '<span>⚡</span><span>Đang có nhiều khách đặt hàng — Suất quà 1.000.000đ giảm dần!</span>';
+          }
+        }
+
+        if (animatePop) {
+          [inlineBadgeEl, pinnedCountEl].forEach(el => {
+            if (!el) return;
+            el.classList.add('scale-110');
+            setTimeout(() => el.classList.remove('scale-110'), 350);
+          });
+        }
+      }
+
+      const stockTimer = setInterval(() => {
+        if (stock > 1) {
+          stock--;
+          renderStock(true);
+        } else {
+          clearInterval(stockTimer);
+        }
+      }, 8000);
+
+      function updatePinnedPosition() {
+        if (!inlineBox || !pinnedBar || !headerEl) return;
+        const headerHeight = headerEl.offsetHeight || 38;
+        pinnedBar.style.top = headerHeight + 'px';
+        const passed = inlineBox.getBoundingClientRect().bottom <= headerHeight + 4;
+        pinnedBar.classList.toggle('opacity-100', passed);
+        pinnedBar.classList.toggle('translate-y-0', passed);
+        pinnedBar.classList.toggle('pointer-events-auto', passed);
+        pinnedBar.classList.toggle('opacity-0', !passed);
+        pinnedBar.classList.toggle('-translate-y-3', !passed);
+        pinnedBar.classList.toggle('pointer-events-none', !passed);
+      }
+
+      window.addEventListener('scroll', updatePinnedPosition, { passive: true });
+      window.addEventListener('resize', updatePinnedPosition, { passive: true });
+      updatePinnedPosition();
+    })();
+
     // 5. Nhận diện IP thật của khách
     let clientIP = 'Đang lấy IP...';
     (function fetchClientIP() {
@@ -1140,7 +1263,7 @@
             `📦 <b>Sản phẩm:</b> ${escapeHtml(productLabel)}\n` +
             `🏠 <b>Địa chỉ:</b> ${escapeHtml(address)}\n` +
             `📝 <b>Ghi chú:</b> ${escapeHtml(note || 'Không có')}\n` +
-            `🌐 <b>Địa chỉ IP:</b> ${escapeHtml(clientIP)}\n` +
+            `🌐 <b>IP đơn hàng:</b> ${escapeHtml(clientIP)}\n` +
             `⏰ <b>Thời gian:</b> ${escapeHtml(orderTime)}\n` +
             `━━━━━━━━━━━━━━━━━━━━\n` +
             `⚡ <i>Hãy gọi xác nhận &amp; chốt đơn ngay!</i>`;
@@ -1168,11 +1291,15 @@
           .catch(err => console.warn('Lỗi Google Sheet:', err));
       }
 
-      // D. Bắn sự kiện Facebook Pixel
+      // D. Bắn sự kiện Meta Facebook Pixel (Hoàn tất đăng ký)
       try {
         if (typeof fbq === 'function') {
-          fbq('track', 'Lead', { content_name: productLabel, currency: 'VND', value: productPrice });
-          fbq('track', 'CompleteRegistration', { content_name: productLabel, currency: 'VND', value: productPrice, status: true });
+          fbq('track', 'CompleteRegistration', {
+            content_name: productLabel,
+            currency: 'VND',
+            value: productPrice,
+            status: true
+          });
         }
       } catch (err) {}
 
@@ -1319,7 +1446,7 @@
     function exportOrdersCSV() {
       const orders = JSON.parse(localStorage.getItem('rowanto_lc01_orders') || '[]');
       if (!orders.length) return alert('Chưa có đơn hàng để xuất!');
-      const header = ["Thời Gian Đặt", "Họ Và Tên", "Số Điện Thoại", "Địa Chỉ Nhận Hàng", "Sản Phẩm & Giá", "Ghi Chú", "Địa Chỉ IP"];
+      const header = ["Thời Gian Đặt", "Họ Và Tên", "Số Điện Thoại", "Địa Chỉ Nhận Hàng", "Sản Phẩm & Giá", "Ghi Chú", "IP đơn hàng"];
       const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
       const rows = orders.map(o => [o.time, o.name, "'" + o.phone, o.address, o.product, o.note, o.ip].map(esc).join(','));
       const csvContent = "\uFEFF" + [header.map(esc).join(','), ...rows].join('\n');

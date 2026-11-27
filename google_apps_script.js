@@ -1,13 +1,15 @@
 /**
  * ===================================================================
- * GOOGLE APPS SCRIPT - TỰ ĐỘNG ĐỔ ĐƠN ROWANTO GLIDEMOTION LC01 VỀ GOOGLE SHEET
- * Tự động tạo Tab "rowanto_lc01" & tạo 7 cột chuẩn:
- * Thời Gian Đặt | Họ Và Tên | Số Điện Thoại | Địa Chỉ Nhận Hàng | Sản Phẩm & Giá | Ghi Chú | Địa Chỉ IP
+ * GOOGLE APPS SCRIPT - ĐỔ ĐƠN ROWANTO GLIDEMOTION LC01 VỀ GOOGLE SHEET
+ * Spreadsheet ID: 18jrRLYGmE1sjCf634iYyrXo8EUnX0H4eNHaIqzUd6hg
+ * Tự động tạo/ghi vào Tab "Thangnq-lc01" với đúng 7 cột:
+ * Thời Gian Đặt | Họ Và Tên | Số Điện Thoại | Địa Chỉ Nhận Hàng | Sản Phẩm & Giá | Ghi Chú | IP đơn hàng
  * ===================================================================
  */
 
-var TARGET_SHEET_NAME = "rowanto_lc01";
-var TELEGRAM_BOT_TOKEN = ""; // Tùy chọn: điền nếu muốn Apps Script bắn dự phòng
+var SPREADSHEET_ID = "18jrRLYGmE1sjCf634iYyrXo8EUnX0H4eNHaIqzUd6hg";
+var TARGET_SHEET_NAME = "Thangnq-lc01";
+var TELEGRAM_BOT_TOKEN = ""; // Để trống vì index.html đã bắn Telegram trực tiếp 0.1s (tránh báo 2 lần)
 var TELEGRAM_CHAT_ID = "";
 
 function doPost(e) {
@@ -23,7 +25,9 @@ function processOrder(e) {
   lock.tryLock(15000);
 
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SPREADSHEET_ID
+      ? SpreadsheetApp.openById(SPREADSHEET_ID)
+      : SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(TARGET_SHEET_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(TARGET_SHEET_NAME);
@@ -37,7 +41,7 @@ function processOrder(e) {
         "Địa Chỉ Nhận Hàng",
         "Sản Phẩm & Giá",
         "Ghi Chú",
-        "Địa Chỉ IP"
+        "IP đơn hàng"
       ]);
       sheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#ffedd5");
       sheet.setFrozenRows(1);
@@ -68,6 +72,18 @@ function processOrder(e) {
 
     sheet.appendRow([time, name, phone, address, product, note, ip]);
 
+    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+      sendTelegramNotification({
+        time: time,
+        name: name,
+        phone: phone,
+        address: address,
+        product: product,
+        note: note,
+        ip: ip
+      });
+    }
+
     return ContentService.createTextOutput(JSON.stringify({
       status: "success",
       message: "Đã lưu đơn vào sheet " + TARGET_SHEET_NAME
@@ -80,4 +96,46 @@ function processOrder(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function sendTelegramNotification(order) {
+  try {
+    var token = String(TELEGRAM_BOT_TOKEN || "").trim();
+    var chatId = String(TELEGRAM_CHAT_ID || "").trim();
+    if (!token || !chatId) return;
+
+    var rawPhone = String(order.phone || "").replace(/'/g, "");
+    var textMessage = "🔔 <b>BÁO ĐƠN ROWANTO LC01 MỚI!</b>\n" +
+                      "━━━━━━━━━━━━━━━━━━━━\n" +
+                      "👤 <b>Khách hàng:</b> " + escapeHtml(order.name) + "\n" +
+                      "📞 <b>Số điện thoại:</b> " + escapeHtml(rawPhone) + "\n" +
+                      "📦 <b>Sản phẩm:</b> " + escapeHtml(order.product) + "\n" +
+                      "🏠 <b>Địa chỉ:</b> " + escapeHtml(order.address || "Chưa cung cấp") + "\n" +
+                      "📝 <b>Ghi chú:</b> " + escapeHtml(order.note || "Không có") + "\n" +
+                      "🌐 <b>IP đơn hàng:</b> " + escapeHtml(order.ip) + "\n" +
+                      "⏰ <b>Thời gian đặt:</b> " + escapeHtml(order.time) + "\n" +
+                      "━━━━━━━━━━━━━━━━━━━━\n" +
+                      "⚡ <i>Hãy gọi xác nhận &amp; chốt đơn ngay!</i>";
+
+    UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({
+        chat_id: chatId,
+        text: textMessage,
+        parse_mode: "HTML"
+      }),
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    Logger.log("Lỗi gửi Telegram: " + err);
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
