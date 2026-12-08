@@ -71,7 +71,7 @@
        CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
        ======================================================================= -->
   <script>
-    const CONFIG_VERSION = 8;
+    const CONFIG_VERSION = 9;
     const DEFAULT_CONFIG = {
       configVersion: CONFIG_VERSION,
       fbPixelId: "848369494792522", // Meta Pixel ID chính thức
@@ -86,7 +86,7 @@
           id: "LC01_1_CHIEC",
           name: "1 Chiếc Rowanto GlideMotion LC01 (Bản 2027)",
           badge: "Phổ biến",
-          salePrice: 4650000,
+          salePrice: 4199000,
           origPrice: 6500000,
           gift: "Tặng Bộ Quà 1.000.000đ (Đai lưng Fudo + Gối ngải cứu + Đai kéo giãn) + Freeship"
         },
@@ -289,14 +289,14 @@
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-rowanto-300">Giá bán ưu đãi chính hãng</div>
               <div class="flex items-baseline gap-2 mt-0.5">
-                <span id="hero-sale-price" class="text-2xl font-black text-rowanto-400">4.650.000đ</span>
+                <span id="hero-sale-price" class="text-2xl font-black text-rowanto-400">4.199.000đ</span>
                 <span class="text-[11px] font-bold text-slate-200">/ chiếc</span>
                 <span id="hero-orig-price" class="text-xs text-slate-400 line-through">6.500.000đ</span>
               </div>
             </div>
             <div class="bg-rowanto-500 text-white text-center px-2.5 py-1.5 rounded-xl shrink-0 shadow">
               <div class="text-[10px] font-bold uppercase leading-none">Tiết kiệm</div>
-              <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-28%</div>
+              <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-35%</div>
             </div>
           </div>
           <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-200">
@@ -873,7 +873,7 @@
         <span class="text-emerald-300">Freeship</span>
       </div>
       <div class="flex items-baseline gap-1.5 mt-1">
-        <span id="sticky-price" class="text-[19px] font-black text-white leading-none tracking-tight whitespace-nowrap">4.650.000đ</span>
+        <span id="sticky-price" class="text-[19px] font-black text-white leading-none tracking-tight whitespace-nowrap">4.199.000đ</span>
         <span id="sticky-orig-price" class="hidden min-[400px]:inline text-[10px] text-slate-400 line-through leading-none whitespace-nowrap">6.500.000đ</span>
       </div>
     </div>
@@ -1135,7 +1135,7 @@
 
         if (statusTextEl) {
           if (stock === 1) {
-            const p = formatVND(getShopConfig().variants[0]?.salePrice || 4650000);
+            const p = formatVND(getShopConfig().variants[0]?.salePrice || 4199000);
             statusTextEl.innerHTML = `<span>🔥</span><span><strong>SUẤT CUỐI CÙNG!</strong> Chỉ còn 1 máy giữ giá ${p} + quà 1.000K!</span>`;
           } else if (stock <= 3) {
             statusTextEl.innerHTML = `<span>🚨</span><span>Sắp hết suất! Chỉ còn <strong>${stock} máy</strong> cuối nhận trọn bộ quà 1.000.000đ.</span>`;
@@ -1389,7 +1389,7 @@
         document.getElementById('cfg-sheet').value = cfg.googleSheetUrl || '';
         document.getElementById('cfg-tg-token').value = cfg.telegramBotToken || '';
         document.getElementById('cfg-tg-chat').value = cfg.telegramChatId || '';
-        document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 4650000;
+        document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 4199000;
         document.getElementById('cfg-price-2').value = cfg.variants[1]?.salePrice || 8650000;
         document.getElementById('cfg-hotline').value = cfg.hotlineTel || '';
         renderAdminOrders();
