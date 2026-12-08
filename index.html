@@ -71,7 +71,7 @@
        CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
        ======================================================================= -->
   <script>
-    const CONFIG_VERSION = 9;
+    const CONFIG_VERSION = 10;
     const DEFAULT_CONFIG = {
       configVersion: CONFIG_VERSION,
       fbPixelId: "848369494792522", // Meta Pixel ID chính thức
@@ -93,8 +93,8 @@
         {
           id: "LC01_2_CHIEC",
           name: "Combo 2 Chiếc Rowanto GlideMotion LC01",
-          badge: "Tiết kiệm 650K",
-          salePrice: 8650000,
+          badge: "Tiết kiệm 399K",
+          salePrice: 7999000,
           origPrice: 13000000,
           gift: "Tặng 2 Bộ Quà 1.000.000đ/máy + Freeship hỏa tốc toàn quốc"
         }
@@ -1390,7 +1390,7 @@
         document.getElementById('cfg-tg-token').value = cfg.telegramBotToken || '';
         document.getElementById('cfg-tg-chat').value = cfg.telegramChatId || '';
         document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 4199000;
-        document.getElementById('cfg-price-2').value = cfg.variants[1]?.salePrice || 8650000;
+        document.getElementById('cfg-price-2').value = cfg.variants[1]?.salePrice || 7999000;
         document.getElementById('cfg-hotline').value = cfg.hotlineTel || '';
         renderAdminOrders();
         modal.classList.remove('hidden');
