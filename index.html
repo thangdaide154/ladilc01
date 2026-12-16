@@ -90,6 +90,18 @@
     .lixi-shake {
       animation: lixiShake 2.6s infinite ease-in-out;
     }
+
+    @keyframes envelopeWiggle {
+      0%, 45%, 100% { transform: rotate(0deg) translateY(0); }
+      54% { transform: rotate(-4.5deg) translateY(-2px); }
+      63% { transform: rotate(4.5deg) translateY(-3px); }
+      72% { transform: rotate(-3.5deg) translateY(-2px); }
+      81% { transform: rotate(3deg) translateY(-1px); }
+      90% { transform: rotate(-1.5deg) translateY(0); }
+    }
+    .envelope-wiggle {
+      animation: envelopeWiggle 2.1s infinite ease-in-out;
+    }
   </style>
 
   <!-- =======================================================================
@@ -839,40 +851,40 @@
             </div>
           </div>
 
-          <!-- 1B. Chọn mua kèm sản phẩm hỗ trợ lưng cột sống đồng giá 5.000đ -->
+          <!-- 1B. Chọn mua kèm 1 sản phẩm hỗ trợ lưng cột sống đồng giá 5.000đ -->
           <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-navy-900 text-xs">🏷️ Mua kèm sản phẩm hỗ trợ cột sống chỉ <span class="text-red-600">5.000đ/món</span>:</span>
-              <span class="bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shrink-0">SALE 5K</span>
+              <span class="font-extrabold text-navy-900 text-xs leading-snug">🏷️ Chọn <span class="text-red-600 underline">1 sản phẩm</span> hỗ trợ cột sống giá <span class="text-red-600">5.000đ</span>:</span>
+              <span class="bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shrink-0">CHỌN 1 MÓN</span>
             </div>
-            <div class="space-y-1.5 text-xs">
-              <label class="flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
+            <div class="space-y-1.5 text-[11px]">
+              <label class="addon-card flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer transition has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
                 <div class="flex items-center gap-2 min-w-0">
                   <input type="checkbox" name="addon_item" value="Đai cố định lưng Fudo" data-price="5000" onchange="updateOrderTotal()" class="accent-rowanto-600 w-4 h-4 shrink-0">
                   <img src="anh/qua-tang-dai-co-dinh-lung-fudo.png" alt="Đai cố định lưng Fudo" class="w-8 h-8 rounded object-contain bg-slate-50 border border-slate-100 shrink-0">
-                  <span class="font-bold text-navy-900 truncate">Đai cố định lưng Fudo</span>
+                  <span class="font-bold text-navy-900 leading-tight">Đai cố định lưng Fudo</span>
                 </div>
                 <div class="text-right shrink-0">
                   <span class="text-[10px] text-slate-400 line-through mr-1">450K</span>
                   <span class="font-black text-red-600">+5.000đ</span>
                 </div>
               </label>
-              <label class="flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
+              <label class="addon-card flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer transition has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
                 <div class="flex items-center gap-2 min-w-0">
                   <input type="checkbox" name="addon_item" value="Gối ngủ ngải cứu" data-price="5000" onchange="updateOrderTotal()" class="accent-rowanto-600 w-4 h-4 shrink-0">
                   <img src="anh/qua-tang-goi-ngu-ngai-cuu.jpg" alt="Gối ngủ ngải cứu" class="w-8 h-8 rounded object-cover bg-slate-50 border border-slate-100 shrink-0">
-                  <span class="font-bold text-navy-900 truncate">Gối ngủ ngải cứu</span>
+                  <span class="font-bold text-navy-900 leading-tight">Gối ngủ ngải cứu</span>
                 </div>
                 <div class="text-right shrink-0">
                   <span class="text-[10px] text-slate-400 line-through mr-1">350K</span>
                   <span class="font-black text-red-600">+5.000đ</span>
                 </div>
               </label>
-              <label class="flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
+              <label class="addon-card flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer transition has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
                 <div class="flex items-center gap-2 min-w-0">
                   <input type="checkbox" name="addon_item" value="Đai kéo giãn chuyên dụng" data-price="5000" onchange="updateOrderTotal()" class="accent-rowanto-600 w-4 h-4 shrink-0">
                   <img src="anh/qua-tang-dai-keo-gian.jpg" alt="Đai kéo giãn chuyên dụng" class="w-8 h-8 rounded object-contain bg-slate-50 border border-slate-100 shrink-0">
-                  <span class="font-bold text-navy-900 truncate">Đai kéo giãn chuyên dụng</span>
+                  <span class="font-bold text-navy-900 leading-tight">Đai kéo giãn chuyên dụng</span>
                 </div>
                 <div class="text-right shrink-0">
                   <span class="text-[10px] text-slate-400 line-through mr-1">200K</span>
@@ -1004,8 +1016,13 @@
 
   <!-- NÚT LÌ XÌ NỔI GÓC PHẢI (KHI CHƯA BỐC LÌ XÌ) -->
   <div id="lixi-floating-wrap" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-[35] pointer-events-none px-3 flex justify-end">
-    <button type="button" id="lixi-floating-btn" onclick="openLixiModal()" class="lixi-shake pointer-events-auto bg-gradient-to-br from-red-600 via-red-700 to-amber-600 text-white border-2 border-amber-300 rounded-2xl px-3 py-2 shadow-[0_8px_24px_rgba(185,28,28,0.5)] flex items-center gap-1.5 active:scale-95 transition">
-      <span class="text-lg leading-none">🧧</span>
+    <button type="button" id="lixi-floating-btn" onclick="openLixiModal()" class="lixi-shake pointer-events-auto bg-gradient-to-br from-red-600 via-red-700 to-amber-600 text-white border-2 border-amber-300 rounded-2xl px-3 py-2 shadow-[0_8px_24px_rgba(185,28,28,0.5)] flex items-center gap-2 active:scale-95 transition">
+      <svg class="w-6 h-7 shrink-0 drop-shadow" viewBox="0 0 36 44" fill="none">
+        <rect x="2" y="2" width="32" height="40" rx="5" fill="#DC2626" stroke="#FCD34D" stroke-width="2.5"/>
+        <path d="M2 8 Q18 22 34 8" fill="#991B1B" stroke="#FCD34D" stroke-width="2"/>
+        <circle cx="18" cy="18" r="6" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.5"/>
+        <text x="18" y="20.5" text-anchor="middle" fill="#7F1D1D" font-size="6.5" font-weight="900" font-family="sans-serif">LỘC</text>
+      </svg>
       <div class="text-left leading-none">
         <div class="text-[9px] font-bold text-amber-200 uppercase">Lì xì ngay</div>
         <div class="text-[11px] font-black text-white mt-0.5">20K–100K</div>
@@ -1019,20 +1036,18 @@
       <!-- Close Button -->
       <button type="button" onclick="closeLixiModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-amber-200 font-bold text-sm flex items-center justify-center transition" aria-label="Đóng lì xì">✕</button>
 
-      <!-- Header -->
-      <div class="text-center space-y-1.5 px-4">
-        <span class="inline-block bg-amber-400 text-red-900 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
+      <!-- Header Nổi Bật -->
+      <div class="text-center space-y-2 px-2">
+        <span class="inline-flex items-center gap-1 bg-white text-red-700 text-[11px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md border border-amber-300">
           🎉 Ưu đãi độc quyền hôm nay
         </span>
-        <h3 class="text-[22px] font-black text-amber-300 leading-tight tracking-tight drop-shadow">
+        <h3 class="text-[28px] font-black text-amber-300 leading-none tracking-tight drop-shadow-[0_3px_10px_rgba(0,0,0,0.55)] pt-0.5">
           LÌ XÌ TIỀN MẶT
         </h3>
-        <div class="inline-block bg-black/25 border border-amber-300/60 px-3 py-1 rounded-xl text-xs font-black tracking-wide text-white">
+        <div class="inline-block bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 text-red-900 border-2 border-white/80 px-4 py-1.5 rounded-full text-[13px] font-black tracking-wide shadow-lg">
           GIẢM THẲNG VÀO ĐƠN HÀNG
         </div>
-        <p id="lixi-subtitle" class="text-[11px] text-amber-100/90 pt-0.5">
-          Chạm chọn <strong>1 trong 6 bao lì xì</strong> bên dưới để nhận ngay từ <strong>20.000đ – 100.000đ</strong>!
-        </p>
+        <p id="lixi-subtitle" class="hidden text-[11px] text-amber-100/95 font-semibold pt-0.5"></p>
       </div>
 
       <!-- 6 Envelopes Grid -->
@@ -1174,11 +1189,27 @@
     }
 
     function updateOrderTotal() {
+      const allAddons = Array.from(document.querySelectorAll('input[name="addon_item"]'));
+      const checkedAddons = allAddons.filter(el => el.checked);
+      const hasAddon = checkedAddons.length > 0;
+      const activeAddon = checkedAddons[0] || null;
+
+      allAddons.forEach(cb => {
+        const lbl = cb.closest('label');
+        if (hasAddon && cb !== activeAddon) {
+          cb.checked = false;
+          cb.disabled = true;
+          if (lbl) lbl.classList.add('opacity-45', 'cursor-not-allowed', 'bg-slate-100');
+        } else {
+          cb.disabled = false;
+          if (lbl) lbl.classList.remove('opacity-45', 'cursor-not-allowed', 'bg-slate-100');
+        }
+      });
+
       const selected = document.querySelector('input[name="product_variant"]:checked');
       const basePrice = selected ? Number(selected.dataset.price || 0) : 0;
       const origPrice = selected ? Number(selected.dataset.origPrice || 0) : 0;
-      const addons = Array.from(document.querySelectorAll('input[name="addon_item"]:checked'));
-      const addonTotal = addons.reduce((sum, el) => sum + Number(el.dataset.price || 0), 0);
+      const addonTotal = activeAddon ? Number(activeAddon.dataset.price || 0) : 0;
       const lixi = getLixiAmount();
       const total = Math.max(0, basePrice + addonTotal - lixi);
 
@@ -1688,34 +1719,44 @@
 
       grid.innerHTML = lixiShuffled.map((amt, idx) => {
         if (!revealed) {
+          const delay = ((idx % 3) * 0.22).toFixed(2);
           return `
-            <button type="button" onclick="pickLixi(${idx})" class="group relative rounded-2xl bg-gradient-to-b from-red-500 via-red-600 to-red-800 border-2 border-amber-300 p-2.5 pt-3 pb-3 flex flex-col items-center justify-between shadow-lg hover:scale-105 active:scale-95 transition">
-              <div class="w-full h-1.5 bg-amber-300/30 rounded-full mb-2"></div>
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-yellow-500 text-red-900 font-black text-xs flex items-center justify-center shadow-md border border-yellow-200 group-hover:rotate-12 transition">
+            <button type="button" onclick="pickLixi(${idx})" style="animation-delay:${delay}s" class="envelope-wiggle group relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#EF4444] via-[#DC2626] to-[#991B1B] border-2 border-amber-300 pb-2.5 flex flex-col items-center justify-between shadow-xl hover:scale-105 active:scale-95 transition min-h-[124px]">
+              <svg viewBox="0 0 100 36" class="w-full block shrink-0">
+                <path d="M0,0 L100,0 L100,8 Q50,35 0,8 Z" fill="#991B1B" stroke="#FCD34D" stroke-width="2.5"/>
+              </svg>
+              <div class="-mt-5 w-10 h-10 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-500 text-red-900 font-black text-[11px] flex items-center justify-center shadow-md border-2 border-amber-100 group-hover:scale-110 transition">
                 LỘC
               </div>
-              <div class="mt-2 text-[10px] font-extrabold text-amber-200 tracking-wide">Mở ngay</div>
+              <div class="w-[84%] border-t border-amber-300/35 my-1"></div>
+              <span class="bg-amber-300/95 text-red-900 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-sm">
+                Mở ngay
+              </span>
             </button>
           `;
         }
         const isWinner = idx === lixiPickedIdx;
         return `
-          <div class="rounded-2xl p-2.5 flex flex-col items-center justify-center text-center transition ${isWinner ? 'bg-amber-300 text-red-900 border-2 border-white shadow-xl scale-105' : 'bg-red-950/60 text-amber-200/60 border border-amber-300/30 opacity-65'}">
+          <div class="rounded-2xl min-h-[124px] p-2.5 flex flex-col items-center justify-center text-center transition ${isWinner ? 'bg-amber-300 text-red-900 border-2 border-white shadow-xl scale-105' : 'bg-red-950/60 text-amber-200/60 border border-amber-300/30 opacity-65'}">
             <div class="text-[9px] font-black uppercase ${isWinner ? 'text-red-700' : 'text-amber-300/70'}">${isWinner ? '🎉 BẠN CHỌN' : 'Bao #' + (idx + 1)}</div>
-            <div class="text-[13px] font-black mt-1 leading-tight">-${Math.round(amt / 1000)}K</div>
-            <div class="text-[9px] font-bold mt-0.5">${formatVND(amt)}</div>
+            <div class="text-[15px] font-black mt-1 leading-tight">-${Math.round(amt / 1000)}K</div>
+            <div class="text-[10px] font-bold mt-0.5">${formatVND(amt)}</div>
           </div>
         `;
       }).join('');
 
       if (revealed) {
         const won = lixiPickedIdx >= 0 ? lixiShuffled[lixiPickedIdx] : existing;
-        if (subtitle) subtitle.textContent = 'Bạn đã mở bao lì xì may mắn thành công!';
+        if (subtitle) {
+          subtitle.classList.remove('hidden');
+          subtitle.textContent = 'Bạn đã mở bao lì xì may mắn thành công!';
+        }
         if (resultBox) {
           resultBox.classList.remove('hidden');
           document.getElementById('lixi-won-text').textContent = `-${formatVND(won)}`;
         }
       } else {
+        if (subtitle) subtitle.classList.add('hidden');
         if (resultBox) resultBox.classList.add('hidden');
       }
     }
