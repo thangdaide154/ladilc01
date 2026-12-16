@@ -65,6 +65,20 @@
       100% { opacity: 1; transform: translateY(0); }
     }
     .toast-enter { animation: slideUpToast 0.35s ease-out forwards; }
+
+    @keyframes priceWiggle {
+      0%, 55%, 100% { transform: rotate(0deg) scale(1); }
+      62% { transform: rotate(-4deg) scale(1.07); }
+      69% { transform: rotate(4deg) scale(1.09); }
+      76% { transform: rotate(-3deg) scale(1.07); }
+      83% { transform: rotate(3deg) scale(1.05); }
+      90% { transform: rotate(-1.5deg) scale(1.02); }
+    }
+    .price-wiggle {
+      display: inline-block;
+      transform-origin: center;
+      animation: priceWiggle 2.2s infinite ease-in-out;
+    }
   </style>
 
   <!-- =======================================================================
@@ -299,9 +313,12 @@
               <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-39%</div>
             </div>
           </div>
-          <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-200">
-            <span>🏷️ Mua kèm SP hỗ trợ cột sống chỉ <strong class="text-amber-300">5.000đ</strong></span>
-            <span class="text-amber-300 font-bold">★ 4.9/5 (382+)</span>
+          <div class="mt-2.5 bg-gradient-to-r from-amber-400/20 via-orange-500/25 to-red-500/20 border border-amber-300/70 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 shadow-inner">
+            <div class="flex items-center gap-1.5 min-w-0 text-[12px] font-extrabold text-white leading-tight">
+              <span class="shrink-0">🏷️</span>
+              <span>Mua kèm SP cột sống chỉ <span class="price-wiggle bg-amber-400 text-red-700 font-black text-[13.5px] px-1.5 py-0.5 rounded-md shadow ml-0.5">5.000đ</span></span>
+            </div>
+            <span class="text-amber-300 font-black text-[11px] shrink-0 whitespace-nowrap">★ 4.9/5 (382+)</span>
           </div>
         </div>
 
@@ -339,8 +356,8 @@
               </div>
               <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Đai cố định lưng Fudo</h3>
               <div class="mt-1 pt-1 border-t border-slate-100">
-                <div class="text-[9px] text-slate-400 line-through">450.000đ</div>
-                <div class="text-[11px] font-black text-red-600">5.000đ</div>
+                <div class="text-[10px] font-semibold text-slate-400 line-through mb-0.5">450.000đ</div>
+                <div class="price-wiggle bg-gradient-to-r from-red-600 to-orange-500 text-white text-[15px] font-black px-2 py-0.5 rounded-lg shadow-md shadow-red-500/30">5.000đ</div>
               </div>
             </div>
 
@@ -352,8 +369,8 @@
               </div>
               <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Gối ngủ ngải cứu</h3>
               <div class="mt-1 pt-1 border-t border-slate-100">
-                <div class="text-[9px] text-slate-400 line-through">350.000đ</div>
-                <div class="text-[11px] font-black text-red-600">5.000đ</div>
+                <div class="text-[10px] font-semibold text-slate-400 line-through mb-0.5">350.000đ</div>
+                <div class="price-wiggle bg-gradient-to-r from-red-600 to-orange-500 text-white text-[15px] font-black px-2 py-0.5 rounded-lg shadow-md shadow-red-500/30">5.000đ</div>
               </div>
             </div>
 
@@ -365,8 +382,8 @@
               </div>
               <h3 class="text-[10px] font-extrabold text-navy-900 leading-tight mt-1.5 line-clamp-2 min-h-[26px]">Đai kéo giãn chuyên dụng</h3>
               <div class="mt-1 pt-1 border-t border-slate-100">
-                <div class="text-[9px] text-slate-400 line-through">200.000đ</div>
-                <div class="text-[11px] font-black text-red-600">5.000đ</div>
+                <div class="text-[10px] font-semibold text-slate-400 line-through mb-0.5">200.000đ</div>
+                <div class="price-wiggle bg-gradient-to-r from-red-600 to-orange-500 text-white text-[15px] font-black px-2 py-0.5 rounded-lg shadow-md shadow-red-500/30">5.000đ</div>
               </div>
             </div>
           </div>
