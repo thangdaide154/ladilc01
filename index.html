@@ -918,14 +918,14 @@
             <input type="text" id="cust-note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-rowanto-500">
           </div>
 
-          <!-- Lì xì tiền mặt (hiện nút mở hoặc số tiền đã trúng) -->
+          <!-- Lì xì tiền mặt / Freeship (hiện nút mở hoặc phần quà đã trúng) -->
           <button type="button" id="form-lixi-cta" onclick="openLixiModal()" class="w-full bg-gradient-to-r from-red-600 to-amber-500 text-white rounded-xl px-3 py-2.5 flex items-center justify-between text-xs font-extrabold shadow-md active:scale-[0.99] transition">
-            <span>🧧 Bấm Mở Lì Xì Tiền Mặt (Giảm 20K – 100K)</span>
+            <span>🧧 Bấm Mở Lì Xì May Mắn (Freeship – 200K)</span>
             <span class="bg-white text-red-600 text-[10px] font-black px-2 py-0.5 rounded-md shrink-0">MỞ NGAY</span>
           </button>
 
           <div id="form-lixi-row" class="hidden bg-red-50 border border-red-200 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
-            <span class="font-bold text-red-700">🧧 Lì xì tiền mặt (giảm thẳng):</span>
+            <span id="form-lixi-label" class="font-bold text-red-700">🧧 Lì xì đã áp dụng:</span>
             <span id="form-lixi-amount" class="font-black text-red-600">-0đ</span>
           </div>
 
@@ -1025,7 +1025,7 @@
       </svg>
       <div class="text-left leading-none">
         <div class="text-[9px] font-bold text-amber-200 uppercase">Lì xì ngay</div>
-        <div class="text-[11px] font-black text-white mt-0.5">20K–100K</div>
+        <div class="text-[11px] font-black text-white mt-0.5">Tới 200K</div>
       </div>
     </button>
   </div>
@@ -1058,8 +1058,8 @@
       <!-- Result Box (Hiện sau khi khách bấm chọn 1 bao) -->
       <div id="lixi-result-box" class="hidden mt-4 bg-white text-slate-800 rounded-2xl p-3.5 text-center shadow-xl border-2 border-amber-300 space-y-2">
         <div class="text-xs font-extrabold text-red-700">🎊 CHÚC MỪNG BẠN NHẬN ĐƯỢC LÌ XÌ</div>
-        <div id="lixi-won-text" class="text-2xl font-black text-red-600 leading-none">-50.000đ</div>
-        <p class="text-[11px] text-slate-600">Số tiền lì xì đã được <strong>trừ trực tiếp</strong> vào tổng đơn hàng Rowanto LC01 của bạn!</p>
+        <div id="lixi-won-text" class="text-2xl font-black text-red-600 leading-tight">-66.000đ</div>
+        <p id="lixi-won-desc" class="text-[11px] text-slate-600">Phần quà đã được <strong>áp dụng trực tiếp</strong> vào đơn hàng Rowanto LC01 của bạn!</p>
         <button type="button" onclick="applyLixiAndScroll()" class="btn-cta-pulse w-full py-3 rounded-xl bg-gradient-to-r from-red-600 via-rowanto-600 to-orange-500 text-white font-black text-xs tracking-wide shadow-md">
           DÙNG LÌ XÌ &amp; ĐẶT HÀNG NGAY →
         </button>
@@ -1210,8 +1210,9 @@
       const basePrice = selected ? Number(selected.dataset.price || 0) : 0;
       const origPrice = selected ? Number(selected.dataset.origPrice || 0) : 0;
       const addonTotal = activeAddon ? Number(activeAddon.dataset.price || 0) : 0;
-      const lixi = getLixiAmount();
-      const total = Math.max(0, basePrice + addonTotal - lixi);
+      const reward = getLixiReward();
+      const lixiDiscount = reward ? reward.amount : 0;
+      const total = Math.max(0, basePrice + addonTotal - lixiDiscount);
 
       if (total > 0) {
         document.getElementById('sticky-price').textContent = formatVND(total);
@@ -1223,18 +1224,27 @@
       }
 
       const lixiRow = document.getElementById('form-lixi-row');
+      const lixiLabelEl = document.getElementById('form-lixi-label');
       const lixiAmtEl = document.getElementById('form-lixi-amount');
       const lixiCta = document.getElementById('form-lixi-cta');
       const stickyPill = document.getElementById('sticky-promo-pill');
       const floatWrap = document.getElementById('lixi-floating-wrap');
 
-      if (lixi > 0) {
+      if (reward) {
         if (lixiRow) lixiRow.classList.remove('hidden');
-        if (lixiAmtEl) lixiAmtEl.textContent = `-${formatVND(lixi)}`;
+        if (lixiLabelEl) {
+          lixiLabelEl.textContent = reward.amount > 0
+            ? '🧧 Lì xì tiền mặt (giảm thẳng):'
+            : '🧧 Quà lì xì đã áp dụng:';
+        }
+        if (lixiAmtEl) {
+          lixiAmtEl.textContent = reward.amount > 0 ? `-${formatVND(reward.amount)}` : 'Miễn phí giao hàng';
+        }
         if (lixiCta) lixiCta.classList.add('hidden');
         if (floatWrap) floatWrap.classList.add('hidden');
         if (stickyPill) {
-          stickyPill.innerHTML = `<span>🧧 Lì xì -${Math.round(lixi / 1000)}K</span><span class="text-white/30">•</span><span class="text-emerald-300">Sản phẩm hỗ trợ 5K</span>`;
+          const pillBadge = reward.amount > 0 ? `Lì xì -${Math.round(reward.amount / 1000)}K` : 'Lì xì Freeship';
+          stickyPill.innerHTML = `<span>🧧 ${pillBadge}</span><span class="text-white/30">•</span><span class="text-emerald-300">Sản phẩm hỗ trợ 5K</span>`;
         }
       } else {
         if (lixiRow) lixiRow.classList.add('hidden');
@@ -1434,12 +1444,15 @@
       const addons = Array.from(document.querySelectorAll('input[name="addon_item"]:checked'));
       const addonNames = addons.map(el => el.value);
       const addonTotal = addons.reduce((sum, el) => sum + Number(el.dataset.price || 0), 0);
-      const lixi = getLixiAmount();
-      const productPrice = Math.max(0, basePrice + addonTotal - lixi);
+      const reward = getLixiReward();
+      const lixiDiscount = reward ? reward.amount : 0;
+      const productPrice = Math.max(0, basePrice + addonTotal - lixiDiscount);
       const parts = [baseLabel];
       if (addonNames.length) parts.push(`Mua kèm 5K (${addonNames.join(', ')})`);
-      if (lixi > 0) parts.push(`Lì xì: -${formatVND(lixi)}`);
-      const productLabel = (addonNames.length || lixi > 0)
+      if (reward) {
+        parts.push(reward.amount > 0 ? `Lì xì: -${formatVND(reward.amount)}` : 'Lì xì: Freeship');
+      }
+      const productLabel = (addonNames.length || reward)
         ? `${parts.join(' | ')} => Tổng: ${formatVND(productPrice)}`
         : baseLabel;
       const orderTime = new Date().toLocaleString('vi-VN', { hour12: false });
@@ -1674,20 +1687,39 @@
     }
 
     // =========================================================================
-    // 11. POPUP LÌ XÌ TIỀN MẶT (6 BAO LÌ XÌ: 20.000đ -> 100.000đ)
+    // 11. POPUP LÌ XÌ 6 QUÀ TẶNG CÓ TỈ LỆ (AUTO MỞ SAU 6 GIÂY)
     // =========================================================================
-    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_amount';
-    const LIXI_POOL = [20000, 30000, 50000, 68000, 80000, 100000];
-    let lixiShuffled = [];
+    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_reward_id';
+    const LIXI_REWARDS = [
+      { id: 'FREESHIP', short: 'FREESHIP', sub: 'Miễn phí ship', label: 'Freeship', amount: 0, weight: 50 },
+      { id: '50000',    short: '-50K',     sub: '50.000đ',       label: '50.000đ',  amount: 50000, weight: 0 },
+      { id: '66000',    short: '-66K',     sub: '66.000đ',       label: '66.000đ',  amount: 66000, weight: 45 },
+      { id: '100000',   short: '-100K',    sub: '100.000đ',      label: '100.000đ', amount: 100000, weight: 5 },
+      { id: '150000',   short: '-150K',    sub: '150.000đ',      label: '150.000đ', amount: 150000, weight: 0 },
+      { id: '200000',   short: '-200K',    sub: '200.000đ',      label: '200.000đ', amount: 200000, weight: 0 }
+    ];
+    let lixiSlots = [];
     let lixiPickedIdx = -1;
 
-    function getLixiAmount() {
+    function getLixiReward() {
       try {
-        const val = Number(localStorage.getItem(LIXI_STORAGE_KEY) || 0);
-        return (val >= 20000 && val <= 100000) ? val : 0;
+        const savedId = localStorage.getItem(LIXI_STORAGE_KEY);
+        if (!savedId) return null;
+        return LIXI_REWARDS.find(r => r.id === savedId) || null;
       } catch (e) {
-        return 0;
+        return null;
       }
+    }
+
+    function pickWeightedReward() {
+      const totalWeight = LIXI_REWARDS.reduce((sum, r) => sum + r.weight, 0);
+      let roll = Math.random() * totalWeight;
+      for (const r of LIXI_REWARDS) {
+        if (r.weight <= 0) continue;
+        if (roll < r.weight) return r;
+        roll -= r.weight;
+      }
+      return LIXI_REWARDS[0];
     }
 
     function shuffleArray(arr) {
@@ -1703,21 +1735,23 @@
       const grid = document.getElementById('lixi-grid');
       const resultBox = document.getElementById('lixi-result-box');
       const subtitle = document.getElementById('lixi-subtitle');
+      const wonTextEl = document.getElementById('lixi-won-text');
+      const wonDescEl = document.getElementById('lixi-won-desc');
       if (!grid) return;
 
-      const existing = getLixiAmount();
-      if (existing > 0 && lixiPickedIdx === -1) {
-        // Đã trúng từ trước đó
-        lixiShuffled = shuffleArray(LIXI_POOL.filter(v => v !== existing));
-        lixiPickedIdx = Math.floor(Math.random() * 6);
-        lixiShuffled.splice(lixiPickedIdx, 0, existing);
-      } else if (!lixiShuffled.length) {
-        lixiShuffled = shuffleArray(LIXI_POOL);
+      const existing = getLixiReward();
+      if (existing && lixiPickedIdx === -1) {
+        const others = shuffleArray(LIXI_REWARDS.filter(r => r.id !== existing.id));
+        lixiPickedIdx = Math.floor(Math.random() * LIXI_REWARDS.length);
+        others.splice(lixiPickedIdx, 0, existing);
+        lixiSlots = others;
+      } else if (!lixiSlots.length) {
+        lixiSlots = shuffleArray(LIXI_REWARDS);
       }
 
-      const revealed = existing > 0 || lixiPickedIdx !== -1;
+      const revealed = Boolean(existing) || lixiPickedIdx !== -1;
 
-      grid.innerHTML = lixiShuffled.map((amt, idx) => {
+      grid.innerHTML = lixiSlots.map((item, idx) => {
         if (!revealed) {
           const delay = ((idx % 3) * 0.22).toFixed(2);
           return `
@@ -1737,23 +1771,39 @@
         }
         const isWinner = idx === lixiPickedIdx;
         return `
-          <div class="rounded-2xl min-h-[124px] p-2.5 flex flex-col items-center justify-center text-center transition ${isWinner ? 'bg-amber-300 text-red-900 border-2 border-white shadow-xl scale-105' : 'bg-red-950/60 text-amber-200/60 border border-amber-300/30 opacity-65'}">
+          <div class="rounded-2xl min-h-[124px] p-2 flex flex-col items-center justify-center text-center transition ${isWinner ? 'bg-amber-300 text-red-900 border-2 border-white shadow-xl scale-105' : 'bg-red-950/60 text-amber-200/60 border border-amber-300/30 opacity-65'}">
             <div class="text-[9px] font-black uppercase ${isWinner ? 'text-red-700' : 'text-amber-300/70'}">${isWinner ? '🎉 BẠN CHỌN' : 'Bao #' + (idx + 1)}</div>
-            <div class="text-[15px] font-black mt-1 leading-tight">-${Math.round(amt / 1000)}K</div>
-            <div class="text-[10px] font-bold mt-0.5">${formatVND(amt)}</div>
+            <div class="text-[14px] font-black mt-1 leading-tight">${item.short}</div>
+            <div class="text-[10px] font-bold mt-0.5">${item.sub}</div>
           </div>
         `;
       }).join('');
 
       if (revealed) {
-        const won = lixiPickedIdx >= 0 ? lixiShuffled[lixiPickedIdx] : existing;
+        const won = lixiPickedIdx >= 0 ? lixiSlots[lixiPickedIdx] : existing;
         if (subtitle) {
           subtitle.classList.remove('hidden');
           subtitle.textContent = 'Bạn đã mở bao lì xì may mắn thành công!';
         }
-        if (resultBox) {
+        if (resultBox && won) {
           resultBox.classList.remove('hidden');
-          document.getElementById('lixi-won-text').textContent = `-${formatVND(won)}`;
+          if (won.amount > 0) {
+            if (wonTextEl) {
+              wonTextEl.className = 'text-2xl font-black text-red-600 leading-tight';
+              wonTextEl.textContent = `-${formatVND(won.amount)}`;
+            }
+            if (wonDescEl) {
+              wonDescEl.innerHTML = 'Số tiền lì xì đã được <strong>trừ trực tiếp</strong> vào tổng đơn hàng Rowanto LC01 của bạn!';
+            }
+          } else {
+            if (wonTextEl) {
+              wonTextEl.className = 'text-lg font-black text-emerald-600 leading-tight';
+              wonTextEl.textContent = 'MIỄN PHÍ GIAO HÀNG (FREESHIP)';
+            }
+            if (wonDescEl) {
+              wonDescEl.innerHTML = 'Đơn hàng Rowanto LC01 của bạn sẽ được <strong>miễn phí vận chuyển toàn quốc</strong>!';
+            }
+          }
         }
       } else {
         if (subtitle) subtitle.classList.add('hidden');
@@ -1762,10 +1812,13 @@
     }
 
     function pickLixi(idx) {
-      if (getLixiAmount() > 0 || lixiPickedIdx !== -1) return;
+      if (getLixiReward() || lixiPickedIdx !== -1) return;
+      const won = pickWeightedReward();
+      const others = shuffleArray(LIXI_REWARDS.filter(r => r.id !== won.id));
+      others.splice(idx, 0, won);
+      lixiSlots = others;
       lixiPickedIdx = idx;
-      const won = lixiShuffled[idx];
-      try { localStorage.setItem(LIXI_STORAGE_KEY, String(won)); } catch (e) {}
+      try { localStorage.setItem(LIXI_STORAGE_KEY, won.id); } catch (e) {}
       renderLixiGrid();
       updateOrderTotal();
     }
@@ -1798,10 +1851,10 @@
       updateOrderTotal();
       let dismissed = false;
       try { dismissed = sessionStorage.getItem('rowanto_lc01_lixi_dismissed') === '1'; } catch (e) {}
-      if (getLixiAmount() === 0 && !dismissed) {
+      if (!getLixiReward() && !dismissed) {
         setTimeout(() => {
-          if (getLixiAmount() === 0) openLixiModal();
-        }, 2200);
+          if (!getLixiReward()) openLixiModal();
+        }, 6000);
       }
     }
 
