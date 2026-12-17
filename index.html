@@ -1687,16 +1687,16 @@
     }
 
     // =========================================================================
-    // 11. POPUP LÌ XÌ TIỀN MẶT 200.000đ -> 600.000đ (AUTO MỞ SAU 6 GIÂY)
+    // 11. POPUP LÌ XÌ 6 BAO (CHỈ TRÚNG 200K HOẶC 300K - AUTO MỞ SAU 6 GIÂY)
     // =========================================================================
-    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_reward_v2';
+    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_reward_v3';
     const LIXI_REWARDS = [
-      { id: '200000', short: '-200K', sub: '200.000đ', label: '200.000đ', amount: 200000, weight: 40 },
-      { id: '250000', short: '-250K', sub: '250.000đ', label: '250.000đ', amount: 250000, weight: 30 },
-      { id: '300000', short: '-300K', sub: '300.000đ', label: '300.000đ', amount: 300000, weight: 20 },
-      { id: '400000', short: '-400K', sub: '400.000đ', label: '400.000đ', amount: 400000, weight: 6 },
-      { id: '500000', short: '-500K', sub: '500.000đ', label: '500.000đ', amount: 500000, weight: 3 },
-      { id: '600000', short: '-600K', sub: '600.000đ', label: '600.000đ', amount: 600000, weight: 1 }
+      { id: '200000',   short: '-200K',    sub: '200.000đ',      label: '200.000đ', amount: 200000, weight: 50 },
+      { id: 'FREESHIP', short: 'FREESHIP', sub: 'Miễn phí ship', label: 'Freeship', amount: 0,      weight: 0 },
+      { id: '300000',   short: '-300K',    sub: '300.000đ',      label: '300.000đ', amount: 300000, weight: 50 },
+      { id: '400000',   short: '-400K',    sub: '400.000đ',      label: '400.000đ', amount: 400000, weight: 0 },
+      { id: '500000',   short: '-500K',    sub: '500.000đ',      label: '500.000đ', amount: 500000, weight: 0 },
+      { id: '600000',   short: '-600K',    sub: '600.000đ',      label: '600.000đ', amount: 600000, weight: 0 }
     ];
     let lixiSlots = [];
     let lixiPickedIdx = -1;
