@@ -108,7 +108,7 @@
        CẤU HÌNH NHANH CHO CHỦ SHOP (SỬA GIÁ, PIXEL, TELEGRAM, GOOGLE SHEET)
        ======================================================================= -->
   <script>
-    const CONFIG_VERSION = 12;
+    const CONFIG_VERSION = 13;
     const DEFAULT_CONFIG = {
       configVersion: CONFIG_VERSION,
       fbPixelId: "848369494792522", // Meta Pixel ID chính thức
@@ -123,14 +123,14 @@
           id: "LC01_1_CHIEC",
           name: "1 Chiếc Rowanto GlideMotion LC01 (Bản 2027)",
           badge: "Phổ biến",
-          salePrice: 3950000,
+          salePrice: 4250000,
           origPrice: 6500000,
           gift: "Ưu đãi mua kèm sản phẩm hỗ trợ lưng cột sống chỉ 5.000đ"
         },
         {
           id: "LC01_2_CHIEC",
           name: "Combo 2 Chiếc Rowanto GlideMotion LC01",
-          badge: "Tiết kiệm 399K",
+          badge: "Tiết kiệm 501K",
           salePrice: 7999000,
           origPrice: 13000000,
           gift: "Ưu đãi mua kèm sản phẩm hỗ trợ lưng cột sống chỉ 5.000đ"
@@ -326,14 +326,14 @@
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-rowanto-300">Giá bán ưu đãi chính hãng</div>
               <div class="flex items-baseline gap-2 mt-0.5">
-                <span id="hero-sale-price" class="text-2xl font-black text-rowanto-400">3.950.000đ</span>
+                <span id="hero-sale-price" class="text-2xl font-black text-rowanto-400">4.250.000đ</span>
                 <span class="text-[11px] font-bold text-slate-200">/ chiếc</span>
                 <span id="hero-orig-price" class="text-xs text-slate-400 line-through">6.500.000đ</span>
               </div>
             </div>
             <div class="bg-rowanto-500 text-white text-center px-2.5 py-1.5 rounded-xl shrink-0 shadow">
               <div class="text-[10px] font-bold uppercase leading-none">Tiết kiệm</div>
-              <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-39%</div>
+              <div id="hero-discount-badge" class="text-sm font-black leading-tight mt-0.5">-35%</div>
             </div>
           </div>
           <div class="mt-2.5 bg-gradient-to-r from-amber-400/20 via-orange-500/25 to-red-500/20 border border-amber-300/70 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 shadow-inner">
@@ -475,13 +475,13 @@
 
           <div id="stock-status-text" class="text-[11px] font-semibold text-red-800 flex items-center gap-1">
             <span>⚡</span>
-            <span>Đang có nhiều khách đặt hàng — Suất ưu đãi 3.950.000đ giảm dần!</span>
+            <span>Đang có nhiều khách đặt hàng — Suất ưu đãi 4.250.000đ giảm dần!</span>
           </div>
         </div>
 
         <!-- Primary CTA -->
         <a href="#order-section" onclick="trackInitiateCheckout('hero_cta')" class="btn-cta-pulse mt-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-rowanto-500 via-rowanto-600 to-orange-600 text-white font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg">
-          <span>ĐẶT HÀNG NGAY • GIÁ CHỈ 3.950.000Đ</span>
+          <span>ĐẶT HÀNG NGAY • GIÁ CHỈ 4.250.000Đ</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
       </div>
@@ -918,9 +918,9 @@
             <input type="text" id="cust-note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-rowanto-500">
           </div>
 
-          <!-- Lì xì tiền mặt / Freeship (hiện nút mở hoặc phần quà đã trúng) -->
+          <!-- Lì xì tiền mặt (hiện nút mở hoặc phần quà đã trúng) -->
           <button type="button" id="form-lixi-cta" onclick="openLixiModal()" class="w-full bg-gradient-to-r from-red-600 to-amber-500 text-white rounded-xl px-3 py-2.5 flex items-center justify-between text-xs font-extrabold shadow-md active:scale-[0.99] transition">
-            <span>🧧 Bấm Mở Lì Xì May Mắn (Freeship – 200K)</span>
+            <span>🧧 Bấm Mở Lì Xì Tiền Mặt (200K – 600K)</span>
             <span class="bg-white text-red-600 text-[10px] font-black px-2 py-0.5 rounded-md shrink-0">MỞ NGAY</span>
           </button>
 
@@ -932,7 +932,7 @@
           <!-- Tổng thanh toán tạm tính -->
           <div class="bg-cream border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span class="font-bold text-navy-900">Tổng thanh toán tạm tính:</span>
-            <span id="form-total-price" class="text-base font-black text-red-600">3.950.000đ</span>
+            <span id="form-total-price" class="text-base font-black text-red-600">4.250.000đ</span>
           </div>
 
           <!-- Submit Button -->
@@ -971,7 +971,7 @@
         <span>🏷️ Sản phẩm hỗ trợ 5K</span>
       </div>
       <div class="flex items-baseline gap-1.5 mt-1">
-        <span id="sticky-price" class="text-[19px] font-black text-white leading-none tracking-tight whitespace-nowrap">3.950.000đ</span>
+        <span id="sticky-price" class="text-[19px] font-black text-white leading-none tracking-tight whitespace-nowrap">4.250.000đ</span>
         <span id="sticky-orig-price" class="hidden min-[400px]:inline text-[10px] text-slate-400 line-through leading-none whitespace-nowrap">6.500.000đ</span>
       </div>
     </div>
@@ -1025,7 +1025,7 @@
       </svg>
       <div class="text-left leading-none">
         <div class="text-[9px] font-bold text-amber-200 uppercase">Lì xì ngay</div>
-        <div class="text-[11px] font-black text-white mt-0.5">Tới 200K</div>
+        <div class="text-[11px] font-black text-white mt-0.5">200K–600K</div>
       </div>
     </button>
   </div>
@@ -1347,12 +1347,12 @@
 
         if (statusTextEl) {
           if (stock === 1) {
-            const p = formatVND(getShopConfig().variants[0]?.salePrice || 3950000);
+            const p = formatVND(getShopConfig().variants[0]?.salePrice || 4250000);
             statusTextEl.innerHTML = `<span>🔥</span><span><strong>SUẤT CUỐI CÙNG!</strong> Chỉ còn 1 máy giữ giá ${p} + mua kèm 5K!</span>`;
           } else if (stock <= 3) {
             statusTextEl.innerHTML = `<span>🚨</span><span>Sắp hết suất! Chỉ còn <strong>${stock} máy</strong> cuối áp dụng giá ưu đãi + mua kèm 5K.</span>`;
           } else {
-            statusTextEl.innerHTML = '<span>⚡</span><span>Đang có nhiều khách đặt hàng — Suất ưu đãi 3.950.000đ giảm dần!</span>';
+            statusTextEl.innerHTML = '<span>⚡</span><span>Đang có nhiều khách đặt hàng — Suất ưu đãi 4.250.000đ giảm dần!</span>';
           }
         }
 
@@ -1615,7 +1615,7 @@
         document.getElementById('cfg-sheet').value = cfg.googleSheetUrl || '';
         document.getElementById('cfg-tg-token').value = cfg.telegramBotToken || '';
         document.getElementById('cfg-tg-chat').value = cfg.telegramChatId || '';
-        document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 3950000;
+        document.getElementById('cfg-price-1').value = cfg.variants[0]?.salePrice || 4250000;
         document.getElementById('cfg-price-2').value = cfg.variants[1]?.salePrice || 7999000;
         document.getElementById('cfg-hotline').value = cfg.hotlineTel || '';
         renderAdminOrders();
@@ -1687,16 +1687,16 @@
     }
 
     // =========================================================================
-    // 11. POPUP LÌ XÌ 6 QUÀ TẶNG CÓ TỈ LỆ (AUTO MỞ SAU 6 GIÂY)
+    // 11. POPUP LÌ XÌ TIỀN MẶT 200.000đ -> 600.000đ (AUTO MỞ SAU 6 GIÂY)
     // =========================================================================
-    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_reward_id';
+    const LIXI_STORAGE_KEY = 'rowanto_lc01_lixi_reward_v2';
     const LIXI_REWARDS = [
-      { id: 'FREESHIP', short: 'FREESHIP', sub: 'Miễn phí ship', label: 'Freeship', amount: 0, weight: 50 },
-      { id: '50000',    short: '-50K',     sub: '50.000đ',       label: '50.000đ',  amount: 50000, weight: 0 },
-      { id: '66000',    short: '-66K',     sub: '66.000đ',       label: '66.000đ',  amount: 66000, weight: 45 },
-      { id: '100000',   short: '-100K',    sub: '100.000đ',      label: '100.000đ', amount: 100000, weight: 5 },
-      { id: '150000',   short: '-150K',    sub: '150.000đ',      label: '150.000đ', amount: 150000, weight: 0 },
-      { id: '200000',   short: '-200K',    sub: '200.000đ',      label: '200.000đ', amount: 200000, weight: 0 }
+      { id: '200000', short: '-200K', sub: '200.000đ', label: '200.000đ', amount: 200000, weight: 40 },
+      { id: '250000', short: '-250K', sub: '250.000đ', label: '250.000đ', amount: 250000, weight: 30 },
+      { id: '300000', short: '-300K', sub: '300.000đ', label: '300.000đ', amount: 300000, weight: 20 },
+      { id: '400000', short: '-400K', sub: '400.000đ', label: '400.000đ', amount: 400000, weight: 6 },
+      { id: '500000', short: '-500K', sub: '500.000đ', label: '500.000đ', amount: 500000, weight: 3 },
+      { id: '600000', short: '-600K', sub: '600.000đ', label: '600.000đ', amount: 600000, weight: 1 }
     ];
     let lixiSlots = [];
     let lixiPickedIdx = -1;
