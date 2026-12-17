@@ -851,11 +851,11 @@
             </div>
           </div>
 
-          <!-- 1B. Chọn mua kèm 1 sản phẩm hỗ trợ lưng cột sống đồng giá 5.000đ -->
+          <!-- 1B. Chọn mua kèm tối đa 2 sản phẩm hỗ trợ lưng cột sống đồng giá 5.000đ -->
           <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-navy-900 text-xs leading-snug">🏷️ Chọn <span class="text-red-600 underline">1 sản phẩm</span> hỗ trợ cột sống giá <span class="text-red-600">5.000đ</span>:</span>
-              <span class="bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shrink-0">CHỌN 1 MÓN</span>
+              <span class="font-extrabold text-navy-900 text-xs leading-snug">🏷️ Chọn tối đa <span class="text-red-600 underline">2 sản phẩm</span> hỗ trợ cột sống giá <span class="text-red-600">5.000đ</span>:</span>
+              <span class="bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shrink-0">TỐI ĐA 2 MÓN</span>
             </div>
             <div class="space-y-1.5 text-[11px]">
               <label class="addon-card flex items-center justify-between gap-2 bg-white border border-orange-200 rounded-xl px-2.5 py-2 cursor-pointer transition has-[:checked]:border-rowanto-500 has-[:checked]:bg-rowanto-50/40">
@@ -1189,14 +1189,16 @@
     }
 
     function updateOrderTotal() {
+      const MAX_ADDONS = 2;
       const allAddons = Array.from(document.querySelectorAll('input[name="addon_item"]'));
       const checkedAddons = allAddons.filter(el => el.checked);
-      const hasAddon = checkedAddons.length > 0;
-      const activeAddon = checkedAddons[0] || null;
+      const selectedAddons = checkedAddons.slice(0, MAX_ADDONS);
+      const reachedLimit = selectedAddons.length >= MAX_ADDONS;
 
       allAddons.forEach(cb => {
         const lbl = cb.closest('label');
-        if (hasAddon && cb !== activeAddon) {
+        const isSelected = selectedAddons.includes(cb);
+        if (!isSelected && reachedLimit) {
           cb.checked = false;
           cb.disabled = true;
           if (lbl) lbl.classList.add('opacity-45', 'cursor-not-allowed', 'bg-slate-100');
@@ -1209,7 +1211,7 @@
       const selected = document.querySelector('input[name="product_variant"]:checked');
       const basePrice = selected ? Number(selected.dataset.price || 0) : 0;
       const origPrice = selected ? Number(selected.dataset.origPrice || 0) : 0;
-      const addonTotal = activeAddon ? Number(activeAddon.dataset.price || 0) : 0;
+      const addonTotal = selectedAddons.reduce((sum, el) => sum + Number(el.dataset.price || 0), 0);
       const reward = getLixiReward();
       const lixiDiscount = reward ? reward.amount : 0;
       const total = Math.max(0, basePrice + addonTotal - lixiDiscount);
