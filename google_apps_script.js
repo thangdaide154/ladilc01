@@ -71,6 +71,7 @@ function processOrder(e) {
     var ip = p.ip || "Không xác định";
 
     sheet.appendRow([time, name, phone, address, product, note, ip]);
+    sheet.getRange(sheet.getLastRow(), 6).setWrap(true);
 
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
       sendTelegramNotification({

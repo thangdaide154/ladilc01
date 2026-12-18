@@ -1464,6 +1464,73 @@
       } catch (err) {}
     }
 
+    // 6B. Ghi nhận nguồn Ladipage, nguồn video quảng cáo & tên quảng cáo (lưu theo phiên)
+    const AD_TRACKING_KEY = 'rowanto_lc01_ad_tracking';
+    function captureAdTracking() {
+      let saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem(AD_TRACKING_KEY) || '{}'); } catch (e) {}
+
+      const qs = new URLSearchParams(window.location.search);
+      const getParam = (...keys) => {
+        for (const k of keys) {
+          const val = (qs.get(k) || '').trim();
+          if (val) return val;
+        }
+        return '';
+      };
+
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const utmSource = getParam('utm_source', 'source', 'src', 'ref') || saved.utmSource || '';
+      const utmMedium = getParam('utm_medium', 'medium') || saved.utmMedium || '';
+      const fbclid = getParam('fbclid') || saved.fbclid || '';
+      const ttclid = getParam('ttclid') || saved.ttclid || '';
+
+      let referrerHost = saved.referrerHost || '';
+      if (!referrerHost && document.referrer) {
+        try { referrerHost = new URL(document.referrer).hostname; } catch (e) { referrerHost = document.referrer; }
+      }
+
+      const videoSource = getParam('video_source', 'video_url', 'video', 'video_name', 'video_id', 'ad_video', 'creative', 'utm_term')
+        || saved.videoSource
+        || '';
+      const adName = getParam('ad_name', 'utm_campaign', 'campaign_name', 'adset_name', 'utm_content', 'ad_id', 'ad')
+        || saved.adName
+        || '';
+
+      const tracking = { cleanUrl, utmSource, utmMedium, fbclid, ttclid, referrerHost, videoSource, adName };
+      try { sessionStorage.setItem(AD_TRACKING_KEY, JSON.stringify(tracking)); } catch (e) {}
+      return tracking;
+    }
+
+    captureAdTracking();
+
+    function buildFormattedNote(customerNote) {
+      const t = captureAdTracking();
+      const sourceTags = [];
+      if (t.utmSource) sourceTags.push(t.utmSource);
+      if (t.utmMedium) sourceTags.push(t.utmMedium);
+      if (!t.utmSource && t.fbclid) sourceTags.push('Facebook Ads');
+      if (!t.utmSource && t.ttclid) sourceTags.push('TikTok Ads');
+      if (!sourceTags.length && t.referrerHost) sourceTags.push(`Từ: ${t.referrerHost}`);
+
+      const ladiSourceText = sourceTags.length
+        ? `${t.cleanUrl} (${sourceTags.join(' / ')})`
+        : `${t.cleanUrl} (Truy cập trực tiếp)`;
+
+      const videoText = t.videoSource
+        || (t.fbclid || /facebook|fb|ig/i.test(t.utmSource) ? 'Facebook Ads (chưa gắn param video_name/utm_term)' : 'Không có');
+
+      const adNameText = t.adName
+        || (t.fbclid || /facebook|fb|ig/i.test(t.utmSource) ? 'Facebook Ads (chưa gắn param ad_name/utm_campaign)' : 'Không có');
+
+      return [
+        `Ghi chú KH: ${customerNote || 'Không có'}`,
+        `Nguồn ladipage: ${ladiSourceText}`,
+        `Nguồn video QC: ${videoText}`,
+        `Tên quảng cáo: ${adNameText}`
+      ].join('\n');
+    }
+
     // 7. Escape HTML cho Telegram
     function escapeHtml(str) {
       return String(str || '')
@@ -1482,7 +1549,8 @@
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
       const address = document.getElementById('cust-address').value.trim();
-      const note = document.getElementById('cust-note').value.trim();
+      const customerNote = document.getElementById('cust-note').value.trim();
+      const note = buildFormattedNote(customerNote);
       const selected = document.querySelector('input[name="product_variant"]:checked');
       const baseLabel = selected ? selected.dataset.label : 'Rowanto GlideMotion LC01';
       const basePrice = selected ? Number(selected.dataset.price || 0) : 0;
@@ -1534,7 +1602,7 @@
             `📞 <b>Số điện thoại:</b> ${escapeHtml(phone)}\n` +
             `📦 <b>Sản phẩm:</b> ${escapeHtml(productLabel)}\n` +
             `🏠 <b>Địa chỉ:</b> ${escapeHtml(address)}\n` +
-            `📝 <b>Ghi chú:</b> ${escapeHtml(note || 'Không có')}\n` +
+            `📝 <b>Ghi chú:</b>\n${escapeHtml(note)}\n` +
             `🌐 <b>IP đơn hàng:</b> ${escapeHtml(clientIP)}\n` +
             `⏰ <b>Thời gian:</b> ${escapeHtml(orderTime)}\n` +
             `━━━━━━━━━━━━━━━━━━━━\n` +
@@ -1703,6 +1771,7 @@
           <div class="font-bold text-navy-900">${escapeHtml(o.name)} — <span class="text-rowanto-600">${escapeHtml(o.phone)}</span></div>
           <div class="text-slate-600">${escapeHtml(o.product)}</div>
           <div class="text-slate-500">${escapeHtml(o.address)}</div>
+          ${o.note ? `<div class="text-[10px] text-slate-600 whitespace-pre-line mt-0.5 bg-slate-50 p-1.5 rounded border border-slate-100">${escapeHtml(o.note)}</div>` : ''}
           <div class="text-[10px] text-slate-400">${escapeHtml(o.time)} • IP: ${escapeHtml(o.ip)}</div>
         </div>
       `).join('');
